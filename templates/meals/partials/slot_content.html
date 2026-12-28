@@ -21,7 +21,7 @@
     {% csrf_token %}
     <select name="recipe_id" class="slot-select"
             onchange="this.form.requestSubmit()">
-      <option value="">– auswaehlen –</option>
+      <option value="">– auswählen –</option>
       {% for recipe in categories|dict_key:slot_key %}
       <option value="{{ recipe.pk }}">{{ recipe.name }}</option>
       {% endfor %}

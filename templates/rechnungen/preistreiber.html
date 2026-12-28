@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<div class="section-mono mb-5">
+<div class="beschriftung mb-4">
   Teure Artikel nach Gewicht/Volumen isolieren · größte Kostenblöcke der Freizeit
 </div>
 
@@ -13,19 +13,19 @@
 
   <!-- €/kg -->
   <div class="card overflow-hidden">
-    <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.08);">
-      <div class="font-display text-lg">Teuerste Zutaten je kg</div>
+    <div class="px-5 py-4 border-b" style="border-color:var(--linie);">
+      <div class="titel text-lg">Teuerste Zutaten je kg</div>
     </div>
     <div style="max-height:420px; overflow-y:auto;">
       <table>
         <tbody>
           {% for e in treiber.gewicht %}
           <tr>
-            <td><a href="{% url 'rechnungen:zutat' pk=e.ingredient.pk %}" class="hover:underline" style="color:#e8a444;">{{ e.ingredient.name }}</a></td>
-            <td class="text-right font-mono whitespace-nowrap">{{ e.preis|euro }} / kg</td>
+            <td><a href="{% url 'rechnungen:zutat' pk=e.ingredient.pk %}" class="textlink ">{{ e.ingredient.name }}</a></td>
+            <td class="text-right ziffern whitespace-nowrap">{{ e.preis|euro }} / kg</td>
           </tr>
           {% empty %}
-          <tr><td class="text-center" style="color:rgba(240,237,232,0.4);">Keine Gewichtspreise hinterlegt.</td></tr>
+          <tr><td class="text-center" style="color:var(--ink-2);">Keine Gewichtspreise hinterlegt.</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -34,19 +34,19 @@
 
   <!-- €/l -->
   <div class="card overflow-hidden">
-    <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.08);">
-      <div class="font-display text-lg">Teuerste Zutaten je Liter</div>
+    <div class="px-5 py-4 border-b" style="border-color:var(--linie);">
+      <div class="titel text-lg">Teuerste Zutaten je Liter</div>
     </div>
     <div style="max-height:420px; overflow-y:auto;">
       <table>
         <tbody>
           {% for e in treiber.volumen %}
           <tr>
-            <td><a href="{% url 'rechnungen:zutat' pk=e.ingredient.pk %}" class="hover:underline" style="color:#e8a444;">{{ e.ingredient.name }}</a></td>
-            <td class="text-right font-mono whitespace-nowrap">{{ e.preis|euro }} / l</td>
+            <td><a href="{% url 'rechnungen:zutat' pk=e.ingredient.pk %}" class="textlink ">{{ e.ingredient.name }}</a></td>
+            <td class="text-right ziffern whitespace-nowrap">{{ e.preis|euro }} / l</td>
           </tr>
           {% empty %}
-          <tr><td class="text-center" style="color:rgba(240,237,232,0.4);">Keine Volumenpreise hinterlegt.</td></tr>
+          <tr><td class="text-center" style="color:var(--ink-2);">Keine Volumenpreise hinterlegt.</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -55,19 +55,19 @@
 
   <!-- €/Stk, €/Pck -->
   <div class="card overflow-hidden">
-    <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.08);">
-      <div class="font-display text-lg">Teuerste Zutaten je Stück / Packung</div>
+    <div class="px-5 py-4 border-b" style="border-color:var(--linie);">
+      <div class="titel text-lg">Teuerste Zutaten je Stück / Packung</div>
     </div>
     <div style="max-height:420px; overflow-y:auto;">
       <table>
         <tbody>
           {% for e in treiber.stueck %}
           <tr>
-            <td><a href="{% url 'rechnungen:zutat' pk=e.ingredient.pk %}" class="hover:underline" style="color:#e8a444;">{{ e.ingredient.name }}</a></td>
-            <td class="text-right font-mono whitespace-nowrap">{{ e.preis|euro }} / {{ e.einheit }}</td>
+            <td><a href="{% url 'rechnungen:zutat' pk=e.ingredient.pk %}" class="textlink ">{{ e.ingredient.name }}</a></td>
+            <td class="text-right ziffern whitespace-nowrap">{{ e.preis|euro }} / {{ e.einheit }}</td>
           </tr>
           {% empty %}
-          <tr><td class="text-center" style="color:rgba(240,237,232,0.4);">Keine Stückpreise hinterlegt.</td></tr>
+          <tr><td class="text-center" style="color:var(--ink-2);">Keine Stückpreise hinterlegt.</td></tr>
           {% endfor %}
         </tbody>
       </table>
@@ -77,9 +77,9 @@
 
 {% if camp %}
 <div class="card overflow-hidden mt-6">
-  <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.08);">
-    <div class="font-display text-lg">Größte Kostenblöcke: {{ camp.name }}</div>
-    <div class="text-xs mt-1" style="color:rgba(240,237,232,0.45);">
+  <div class="px-5 py-4 border-b" style="border-color:var(--linie);">
+    <div class="titel text-lg">Größte Kostenblöcke: {{ camp.name }}</div>
+    <div class="text-xs mt-1" style="color:var(--ink-2);">
       Menge × Preis über alle drei Lieferungen -- hier lohnt Preisverhandlung
       oder ein Rezepttausch am meisten.
     </div>
@@ -91,14 +91,14 @@
     <tbody>
       {% for p in top_positionen %}
       <tr>
-        <td class="font-mono" style="color:rgba(240,237,232,0.4);">{{ forloop.counter }}</td>
+        <td class="ziffern" style="color:var(--ink-2);">{{ forloop.counter }}</td>
         <td>{{ p.name }}</td>
         <td>{{ p.amount|menge:p.unit }}</td>
-        <td class="text-xs" style="color:rgba(240,237,232,0.5);">{{ p.source }}</td>
-        <td class="text-right font-mono">{{ p.kosten|euro }}</td>
+        <td class="text-xs" style="color:var(--ink-2);">{{ p.source }}</td>
+        <td class="text-right ziffern">{{ p.kosten|euro }}</td>
       </tr>
       {% empty %}
-      <tr><td colspan="5" class="text-center" style="color:rgba(240,237,232,0.45);">
+      <tr><td colspan="5" class="text-center" style="color:var(--ink-2);">
         Noch keine bepreisbaren Positionen -- Wochenplan füllen und Zutatenpreise hinterlegen.
       </td></tr>
       {% endfor %}

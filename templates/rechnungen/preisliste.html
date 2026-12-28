@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<div class="section-mono mb-4">
+<div class="beschriftung mb-4">
   {{ mit_preis }} von {{ gesamt }} Zutaten mit hinterlegtem Preis
 </div>
 
@@ -17,7 +17,7 @@
     <input type="checkbox" name="ohne" value="1" {% if nur_ohne %}checked{% endif %}>
     Nur Zutaten ohne Preis
   </label>
-  <button type="submit" class="btn btn-ghost">Filtern</button>
+  <button type="submit" class="btn btn-dunkel">Filtern</button>
 </form>
 
 <div class="card overflow-hidden">
@@ -35,7 +35,7 @@
       {% for e in eintraege %}
       <tr>
         <td>
-          <a href="{% url 'rechnungen:zutat' pk=e.ingredient.pk %}" class="hover:underline" style="color:#e8a444;">
+          <a href="{% url 'rechnungen:zutat' pk=e.ingredient.pk %}" class="textlink ">
             {{ e.ingredient.name }}
           </a>
         </td>
@@ -46,7 +46,7 @@
             <span class="badge badge-warn">kein Preis</span>
           {% endif %}
         </td>
-        <td class="text-xs" style="color:rgba(240,237,232,0.5);">
+        <td class="text-xs" style="color:var(--ink-2);">
           {% if e.letzter %}
             {{ e.letzter.haendler|default:"manuell" }}
             {% if e.letzter.kaufdatum %} · {{ e.letzter.kaufdatum|date:"d.m.Y" }}{% endif %}
@@ -58,7 +58,7 @@
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="5" class="text-center" style="color:rgba(240,237,232,0.45);">Keine Zutaten gefunden.</td></tr>
+      <tr><td colspan="5" class="text-center" style="color:var(--ink-2);">Keine Zutaten gefunden.</td></tr>
       {% endfor %}
     </tbody>
   </table>

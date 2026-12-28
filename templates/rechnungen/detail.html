@@ -35,7 +35,7 @@
 
 {% block content %}
 
-<div class="section-mono mb-4">
+<div class="beschriftung mb-4">
   {{ beleg.camp.name }}
   {% if beleg.nur_preiserfassung %} · <span class="badge badge-muted">Nur Preiserfassung</span>{% endif %}
   {% if beleg.preise_netto %} · <span class="badge badge-warn" title="Beleg druckt Nettopreise -- Preisübernahme rechnet anhand des MwSt-Satzes je Position auf brutto um.">Nettopreise</span>{% endif %}
@@ -57,18 +57,18 @@
 </div>
 {% endif %}
 
-<div class="grid gap-6" style="grid-template-columns: minmax(240px, 320px) 1fr;">
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
 
   <!-- Belegfoto -->
   <div>
     <div class="card overflow-hidden">
       <a href="{{ beleg.image.url }}" target="_blank" rel="noopener">
         <img src="{{ beleg.image.url }}" alt="Belegfoto"
-             style="width:100%; display:block; max-height:70vh; object-fit:contain; background:rgba(0,0,0,0.25);">
+             style="width:100%; display:block; max-height:70vh; object-fit:contain; background:var(--tint);">
       </a>
     </div>
     <div class="card px-4 py-4 mt-3">
-      <div class="section-mono mb-2">Beleg-Einstellungen</div>
+      <div class="beschriftung mb-2">Beleg-Einstellungen</div>
       <form method="post" action="{% url 'rechnungen:beleg_kategorie' pk=beleg.pk %}">
         {% csrf_token %}
         <div class="flex items-center gap-2">
@@ -83,7 +83,7 @@
           <input type="checkbox" name="preise_netto" value="1" {% if beleg.preise_netto %}checked{% endif %}>
           <span>Nettopreise (Großhandelsrechnung)</span>
         </label>
-        <div class="text-xs mt-1" style="color:rgba(240,237,232,0.45);">
+        <div class="text-xs mt-1" style="color:var(--ink-2);">
           Bei Netto-Belegen rechnet die Preisübernahme anhand des
           MwSt-Satzes je Position auf brutto um.
         </div>
@@ -100,10 +100,10 @@
   </div>
 
   <!-- Positionen -->
-  <div>
+  <div class="min-w-0">
     {% if positionen %}
     <div class="card overflow-x-auto">
-      <table style="min-width:900px;">
+      <table class="eng" style="min-width:1080px;">
         <thead>
           <tr>
             <th>Artikel</th>
@@ -124,10 +124,10 @@
             <td>
               <input type="text" name="artikel_name" value="{{ pos.artikel_name }}" form="pos-{{ pos.pk }}">
               {% if pos.text_original and pos.text_original != pos.artikel_name %}
-              <div class="text-xs mt-1 font-mono" style="color:rgba(240,237,232,0.35);">{{ pos.text_original }}</div>
+              <div class="text-xs mt-1 ziffern" style="color:var(--ink-2);">{{ pos.text_original }}</div>
               {% endif %}
               {% if pos.artikelnummer or pos.ean %}
-              <div class="text-xs mt-1 font-mono" style="color:rgba(240,237,232,0.35);">
+              <div class="text-xs mt-1 ziffern" style="color:var(--ink-2);">
                 {% if pos.artikelnummer %}Art. {{ pos.artikelnummer }}{% endif %}
                 {% if pos.artikelnummer and pos.ean %} · {% endif %}
                 {% if pos.ean %}EAN {{ pos.ean }}{% endif %}
@@ -173,11 +173,11 @@
               {% endif %}
             </td>
             <td class="text-right whitespace-nowrap">
-              <button type="submit" name="action" value="speichern" form="pos-{{ pos.pk }}" class="btn btn-ghost">Speichern</button>
-              <button type="submit" name="action" value="uebernehmen" form="pos-{{ pos.pk }}" class="btn btn-primary"
+              <button type="submit" name="action" value="speichern" form="pos-{{ pos.pk }}" class="btn btn-ghost btn-klein">Speichern</button>
+              <button type="submit" name="action" value="uebernehmen" form="pos-{{ pos.pk }}" class="btn btn-dunkel btn-klein"
                       {% if pos.preis_weicht_ab %}onclick="return confirm('{{ pos.ingredient.name|escapejs }} hat bereits {{ pos.alter_preis|dezimal_de }} €/{{ pos.vergleichs_einheit }} hinterlegt. Soll der alte Beleg den Preis mit {{ pos.neuer_preis|dezimal_de }} €/{{ pos.vergleichs_einheit }} überschreiben?');"{% endif %}
                       {% if not pos.grundpreis %}disabled style="opacity:0.4;"{% endif %}>€ übernehmen</button>
-              <button type="submit" form="del-{{ pos.pk }}" class="btn btn-danger" title="Position löschen">✕</button>
+              <button type="submit" form="del-{{ pos.pk }}" class="btn btn-danger btn-klein" title="Position löschen">✕</button>
             </td>
           </tr>
           {% endfor %}
@@ -196,7 +196,7 @@
           onsubmit="return confirm('Position löschen?');">{% csrf_token %}</form>
     {% endfor %}
 
-    <div class="text-xs mt-3" style="color:rgba(240,237,232,0.45);">
+    <div class="text-xs mt-3" style="color:var(--ink-2);">
       Positions-Summe: {{ beleg.positionen_summe|euro }} ·
       „€ übernehmen" schreibt den Grundpreis in die Zutaten-Stammdaten
       (mit automatischer kg/g- bzw. l/ml-Umrechnung) und legt einen
@@ -207,11 +207,11 @@
     </div>
 
     {% elif beleg.status == "neu" %}
-    <div class="card px-5 py-8 text-center text-sm" style="color:rgba(240,237,232,0.5);">
+    <div class="card px-5 py-8 text-center text-sm" style="color:var(--ink-2);">
       Noch nicht analysiert. Oben rechts „Analysieren" starten.
     </div>
     {% else %}
-    <div class="card px-5 py-8 text-center text-sm" style="color:rgba(240,237,232,0.5);">
+    <div class="card px-5 py-8 text-center text-sm" style="color:var(--ink-2);">
       Keine Positionen erkannt.
     </div>
     {% endif %}

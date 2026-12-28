@@ -9,43 +9,43 @@
   <!-- Config form -->
   <form method="post" class="card p-5 mb-6">
     {% csrf_token %}
-    <div class="section-mono mb-4">Konfiguration</div>
+    <div class="abschnitt mb-4">Konfiguration</div>
     <div class="grid grid-cols-3 gap-4 mb-5">
       <div>
-        <label class="section-mono block mb-1">Doppelweck / Person</label>
+        <label class="beschriftung block mb-1">Doppelweck / Person</label>
         <input type="number" name="doppelweck_per_person" value="{{ doppelweck_per_person }}" min="0" step="0.1">
       </div>
       <div>
-        <label class="section-mono block mb-1">Scheiben Brot / Person</label>
+        <label class="beschriftung block mb-1">Scheiben Brot / Person</label>
         <input type="number" name="scheiben_per_person" value="{{ scheiben_per_person }}" min="0" step="0.1">
       </div>
       <div>
-        <label class="section-mono block mb-1">Scheiben / Laib</label>
+        <label class="beschriftung block mb-1">Scheiben / Laib</label>
         <input type="number" name="scheiben_per_laib" value="{{ scheiben_per_laib }}" min="1" step="1">
       </div>
     </div>
     <div class="flex items-center gap-3">
       <button type="submit" name="recalc" class="btn btn-ghost">Berechnen</button>
       <button type="submit" name="save" class="btn btn-primary">Speichern</button>
-      {% if saved_at %}<span style="font-size:0.7rem; color:rgba(240,237,232,0.3);">Gespeichert: {{ saved_at|date:"d.m.Y H:i" }}</span>{% endif %}
+      {% if saved_at %}<span style="font-size:0.875rem; color:var(--ink-2);">Gespeichert: {{ saved_at|date:"d.m.Y H:i" }}</span>{% endif %}
     </div>
   </form>
 
   <!-- Summary cards -->
-  <div class="grid grid-cols-3 gap-4 mb-6">
+  <div class="kennzahlen grid grid-cols-3 gap-4 mb-6">
     <div class="card px-5 py-4">
-      <div class="section-mono mb-1">Personen</div>
-      <div class="font-display text-3xl">{{ persons }}</div>
-      <div class="text-xs mt-1" style="color:rgba(240,237,232,0.4);">Teilis + Betreuer</div>
+      <div class="beschriftung mb-1">Personen</div>
+      <div class="titel text-3xl">{{ persons }}</div>
+      <div class="text-xs mt-1" style="color:var(--ink-2);">Teilis + Betreuer</div>
     </div>
     <div class="card px-5 py-4">
-      <div class="section-mono mb-1">Brote gesamt</div>
-      <div class="font-display text-3xl">{{ totals.loaves }}</div>
-      <div class="text-xs mt-1" style="color:rgba(240,237,232,0.4);">à {{ scheiben_per_laib }} Scheiben</div>
+      <div class="beschriftung mb-1">Brote gesamt</div>
+      <div class="titel text-3xl">{{ totals.loaves }}</div>
+      <div class="text-xs mt-1" style="color:var(--ink-2);">à {{ scheiben_per_laib }} Scheiben</div>
     </div>
     <div class="card px-5 py-4">
-      <div class="section-mono mb-1">Doppelweck gesamt</div>
-      <div class="font-display text-3xl">{{ totals.doppelweck }}</div>
+      <div class="beschriftung mb-1">Doppelweck gesamt</div>
+      <div class="titel text-3xl">{{ totals.doppelweck }}</div>
     </div>
   </div>
 
@@ -63,27 +63,27 @@
         {% for row in rows %}
         <tr>
           <td>
-            <div style="font-size:0.82rem; color:rgba(240,237,232,0.85);">{{ row.date|date:"D, d.m." }}</div>
-            {% if row.is_extra %}<span class="badge badge-muted" style="font-size:0.5rem; margin-top:3px;">nach Freizeit</span>{% endif %}
+            <div style="font-size:1rem; color:var(--ink);">{{ row.date|date:"D, d.m." }}</div>
+            {% if row.is_extra %}<span class="badge badge-muted" style="font-size:0.875rem; margin-top:3px;">nach Freizeit</span>{% endif %}
           </td>
-          <td class="font-mono" style="color:#e8a444;">{{ row.doppelweck }}</td>
-          <td class="font-mono" style="color:{% if row.has_bread %}#e8a444{% else %}rgba(240,237,232,0.2){% endif %};">
+          <td class="ziffern" style="color:var(--ink);">{{ row.doppelweck }}</td>
+          <td class="ziffern" style="color:{% if row.has_bread %}var(--ink){% else %}var(--ink-2){% endif %};">
             {% if row.has_bread %}{{ row.loaves }}{% else %}–{% endif %}
           </td>
         </tr>
         {% endfor %}
       </tbody>
       <tfoot>
-        <tr style="border-top:1px solid rgba(240,237,232,0.12);">
-          <td style="color:rgba(240,237,232,0.4); font-size:0.7rem; font-family:'DM Mono',monospace; letter-spacing:0.1em;">GESAMT</td>
-          <td class="font-mono" style="color:#e8a444; font-weight:500;">{{ totals.doppelweck }}</td>
-          <td class="font-mono" style="color:#e8a444; font-weight:500;">{{ totals.loaves }}</td>
+        <tr class="summe">
+          <td>Gesamt</td>
+          <td class="ziffern" style="color:var(--ink); font-weight:500;">{{ totals.doppelweck }}</td>
+          <td class="ziffern" style="color:var(--ink); font-weight:500;">{{ totals.loaves }}</td>
         </tr>
       </tfoot>
     </table>
   </div>
 
-  <div class="mt-4 text-xs" style="color:rgba(240,237,232,0.3);">
+  <div class="mt-4 text-xs" style="color:var(--ink-2);">
     Berechnung: {{ doppelweck_per_person }} Doppelweck / Person · {{ scheiben_per_person }} Scheiben / Person · {{ scheiben_per_laib }} Scheiben / Laib · kein Brot am ersten Freizeit-Tag · Doppelweck auch am Tag nach der Freizeit (−40 %)
   </div>
 

@@ -6,7 +6,7 @@
 {% block content %}
 <div class="max-w-3xl">
 
-  <div class="section-mono mb-4">{{ participants|length }} Personen mit Einschränkungen</div>
+  <div class="beschriftung mb-4">{{ participants|length }} Personen mit Einschränkungen</div>
 
   {% if participants %}
   <div class="card overflow-hidden">
@@ -23,30 +23,30 @@
         {% for p in participants %}
         <tr>
           <td>
-            <a href="{% url 'camps:participant_detail' pk=p.pk %}"
-               style="color:#e8a444; text-decoration:none; font-weight:500;">
+            <a class="textlink" href="{% url 'camps:participant_detail' pk=p.pk %}"
+               style=" font-weight:500;">
               {{ p.full_name }}
             </a>
           </td>
           <td>
             <div class="flex flex-wrap gap-1">
               {% for flag in p.diet_flags %}
-                <span class="badge badge-ok" style="font-size:0.6rem;">{{ flag }}</span>
+                <span class="badge badge-ok" style="font-size:0.875rem;">{{ flag }}</span>
               {% empty %}
-                <span style="color:rgba(240,237,232,0.3);">–</span>
+                <span style="color:var(--ink-2);">–</span>
               {% endfor %}
             </div>
           </td>
           <td>
             <div class="flex flex-wrap gap-1">
               {% for a in p.intolerances.all %}
-                <span class="badge badge-warn" style="font-size:0.6rem;">{{ a.name }}</span>
+                <span class="badge badge-warn" style="font-size:0.875rem;">{{ a.name }}</span>
               {% empty %}
-                <span style="color:rgba(240,237,232,0.3);">–</span>
+                <span style="color:var(--ink-2);">–</span>
               {% endfor %}
             </div>
           </td>
-          <td style="color:rgba(240,237,232,0.5); font-size:0.8rem;">
+          <td style="color:var(--ink-2); font-size:0.9375rem;">
             {{ p.intolerance_notes|default:"" }}
           </td>
         </tr>
@@ -55,7 +55,7 @@
     </table>
   </div>
   {% else %}
-  <div class="card p-8 text-center" style="color:rgba(240,237,232,0.4);">
+  <div class="card p-8 text-center" style="color:var(--ink-2);">
     Keine Einschränkungen erfasst.
   </div>
   {% endif %}

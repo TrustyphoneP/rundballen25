@@ -1,31 +1,42 @@
 {% extends "base/base.html" %}
-{% block title %}Rezepte – rundballen25{% endblock %}
+{% block title %}Rezepte | rundballen24{% endblock %}
 {% block page_title %}Rezepte{% endblock %}
+
+{% block extra_head %}
+<style>
+  .rezepte { min-width:960px; table-layout:fixed; }
+  .rezepte td, .rezepte tbody th { height:47px; padding-block:9px; }
+  .rezepte tbody tr { cursor:pointer; }
+  .rezepte tbody th a { color:inherit; text-decoration:none; }
+  .rezepte tbody th a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .rezepte .zeile { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+</style>
+{% endblock %}
 
 {% block topbar_actions %}
   <a href="{% url 'recipes:ingredient_list' %}" class="btn btn-ghost">Zutaten</a>
-  <a href="{% url 'recipes:create' %}" class="btn btn-primary">+ Neues Rezept</a>
+  <a href="{% url 'recipes:create' %}" class="btn btn-primary">Neues Rezept</a>
 {% endblock %}
 
 {% block content %}
 
 <!-- Filter -->
-<form method="get" class="flex gap-3 mb-6 flex-wrap items-end">
-  <div class="flex-1 min-w-48">
-    <div class="section-mono mb-1">Suche</div>
-    <input type="text" name="q" value="{{ q }}" placeholder="Rezeptname...">
+<form method="get" class="flex flex-wrap items-end gap-x-5 gap-y-4" style="margin-bottom:32px;">
+  <div class="min-w-[200px]" style="flex:2 1 220px;">
+    <label class="beschriftung block mb-1.5" for="f-q">Suche</label>
+    <input type="text" id="f-q" name="q" value="{{ q }}" placeholder="Rezeptname">
   </div>
-  <div>
-    <div class="section-mono mb-1">SKF</div>
-    <select name="diet">
+  <div style="flex:1 1 140px;">
+    <label class="beschriftung block mb-1.5" for="f-diet">SKF</label>
+    <select id="f-diet" name="diet">
       <option value="">Alle</option>
       <option value="vegan"       {% if diet == "vegan" %}selected{% endif %}>Vegan</option>
       <option value="vegetarian"  {% if diet == "vegetarian" %}selected{% endif %}>Vegetarisch</option>
     </select>
   </div>
-  <div>
-    <div class="section-mono mb-1">Kategorie</div>
-    <select name="category">
+  <div style="flex:1 1 160px;">
+    <label class="beschriftung block mb-1.5" for="f-category">Kategorie</label>
+    <select id="f-category" name="category">
       <option value="">Alle Kategorien</option>
       {% for c in categories %}
       <option value="{{ c.pk }}" {% if category_id == c.pk|stringformat:"s" %}selected{% endif %}>
@@ -34,9 +45,9 @@
       {% endfor %}
     </select>
   </div>
-  <div>
-    <div class="section-mono mb-1">Ohne Allergen</div>
-    <select name="allergen">
+  <div style="flex:1 1 180px;">
+    <label class="beschriftung block mb-1.5" for="f-allergen">Ohne Allergen</label>
+    <select id="f-allergen" name="allergen">
       <option value="">Alle Rezepte</option>
       {% for a in allergens %}
       <option value="{{ a.pk }}" {% if request.GET.allergen == a.pk|stringformat:"s" %}selected{% endif %}>
@@ -45,54 +56,62 @@
       {% endfor %}
     </select>
   </div>
-  <button type="submit" class="btn btn-ghost">Filtern</button>
-  <a href="{% url 'recipes:list' %}" class="btn btn-ghost" style="color:rgba(240,237,232,0.4);">Zurücksetzen</a>
+  <div class="flex items-center gap-1">
+    <button type="submit" class="btn btn-dunkel" style="min-height:42px;">Filtern</button>
+    <a href="{% url 'recipes:list' %}" class="btn btn-text">Zurücksetzen</a>
+  </div>
 </form>
 
-<!-- Rezept-Karten -->
+<!-- Rezept-Tabelle -->
 {% if recipes %}
-<div class="grid gap-4" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
-  {% for recipe in recipes %}
-  <div class="card p-5 flex flex-col gap-3 hover:border-p-pale transition-colors" style="cursor:pointer;"
-       onclick="window.location='{% url 'recipes:detail' pk=recipe.pk %}'">
-
-    <div class="flex items-start justify-between gap-2">
-      <div class="font-medium text-base leading-snug">{{ recipe.name }}</div>
-      <div class="flex gap-1 flex-shrink-0">
-        {% if recipe.is_vegan %}<span class="badge badge-ok">Vegan</span>{% endif %}
-        {% if recipe.is_vegetarian and not recipe.is_vegan %}<span class="badge badge-ok">Vegetarisch</span>{% endif %}
-      </div>
-    </div>
-
-    {% if recipe.description %}
-    <div class="text-sm leading-relaxed" style="color:rgba(240,237,232,0.5);">
-      {{ recipe.description|truncatechars:90 }}
-    </div>
-    {% endif %}
-
-    <div class="flex items-center gap-3 pt-1" style="border-top:1px solid rgba(240,237,232,0.07);">
-      <span class="section-mono">Basis {{ recipe.base_servings }} Pers.</span>
-      <span class="section-mono">{{ recipe.recipe_ingredients.count }} Zutaten</span>
-      {% if recipe.prep_time_min %}
-      <span class="section-mono">{{ recipe.prep_time_min }} Min.</span>
-      {% endif %}
-      <div class="flex gap-1 ml-auto flex-wrap justify-end">
-        {% for allergen in recipe.allergens.all|slice:":3" %}
-          <span class="badge badge-warn">{{ allergen.short_code }}</span>
-        {% endfor %}
-        {% if recipe.allergens.count > 3 %}
-          <span class="badge badge-muted">+{{ recipe.allergens.count|add:"-3" }}</span>
-        {% endif %}
-      </div>
-    </div>
-  </div>
-  {% endfor %}
+<div class="card overflow-hidden">
+  <table class="rezepte">
+    <thead>
+      <tr>
+        <th scope="col" style="width:21%;">Rezept</th>
+        <th scope="col" style="width:25%;">Beschreibung</th>
+        <th scope="col" style="width:12%;">Kategorie</th>
+        <th scope="col" style="width:12%;">SKF</th>
+        <th scope="col" style="width:13%;">Allergene</th>
+        <th scope="col" class="text-right" style="width:8.5%;">Basis</th>
+        <th scope="col" class="text-right" style="width:8.5%;">Zutaten</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for recipe in recipes %}
+      <tr onclick="if (!event.target.closest('a')) window.location='{% url 'recipes:detail' pk=recipe.pk %}'">
+        <th scope="row"><a href="{% url 'recipes:detail' pk=recipe.pk %}">{{ recipe.name }}</a></th>
+        <td><div class="zeile" style="color:var(--ink-2);">{{ recipe.description|truncatechars:120 }}</div></td>
+        <td>{{ recipe.category|default:"" }}</td>
+        <td>
+          {% if recipe.is_vegan %}<span class="badge badge-ok">Vegan</span>
+          {% elif recipe.is_vegetarian %}<span class="badge badge-ok badge-hohl">Vegetarisch</span>{% endif %}
+        </td>
+        <td>
+          <div class="zeile" style="color:var(--warn);" title="{% for a in recipe.allergens.all %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% endfor %}">{% for a in recipe.allergens.all %}{{ a.short_code }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+        </td>
+        <td class="text-right ziffern whitespace-nowrap">{{ recipe.base_servings }} Pers.</td>
+        <td class="text-right ziffern">{{ recipe.recipe_ingredients.count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Gesamt: {{ recipes|length }} Rezept{{ recipes|length|pluralize:"e" }}</td>
+        <td>{% regroup recipes|dictsort:"is_vegan" by is_vegan as nach_vegan %}{% for g in nach_vegan %}{% if g.grouper %}{{ g.list|length }} vegan{% else %}{% regroup g.list|dictsort:"is_vegetarian" by is_vegetarian as nach_vegetarisch %}{% for h in nach_vegetarisch %}{% if h.grouper %}<span style="margin-right:14px;">{{ h.list|length }} vegetarisch</span>{% endif %}{% endfor %}{% endif %}{% endfor %}</td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
 </div>
-<div class="mt-5 section-mono">{{ recipes|length }} Rezepte</div>
 {% else %}
-<div class="card p-14 text-center" style="color:rgba(240,237,232,0.35);">
-  <div class="font-display text-2xl mb-2">Keine Rezepte gefunden</div>
-  <a href="{% url 'recipes:create' %}" style="color:#e8a444;">Erstes Rezept anlegen</a>
+<div class="card p-14 text-center" style="color:var(--ink-2);">
+  <div class="titel text-2xl mb-2" style="color:var(--ink);">Keine Rezepte gefunden</div>
+  <a href="{% url 'recipes:create' %}" class="textlink">Rezept anlegen</a>
 </div>
 {% endif %}
 

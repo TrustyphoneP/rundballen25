@@ -2,15 +2,15 @@
 {% block title %}Aktion · rundBallenMobil{% endblock %}
 
 {% block content %}
-<h1 class="font-display text-2xl mb-1">
+<h1 class="titel text-2xl mb-1">
   {% if aktion %}Aktion bearbeiten{% else %}Neue Aktion{% endif %}
 </h1>
-<p class="text-sm text-white/55 mb-5">{{ camp.name }}</p>
+<p class="text-sm text-ink-2 mb-5">{{ camp.name }}</p>
 
 <form method="post" class="space-y-4">
   {% csrf_token %}
   {% if form.non_field_errors %}
-    <div class="rounded-lg px-3 py-2 text-sm bg-warn/15 border border-warn/40 text-warn">
+    <div class="rounded px-3 py-2 text-sm bg-warn-bg border border-warn-linie text-warn">
       {{ form.non_field_errors }}
     </div>
   {% endif %}
@@ -34,13 +34,13 @@
     <div>
       <label>Beginn</label>
       <div class="flex items-center gap-1">
-        {{ form.beginn_stunde }}<span class="text-white/40">:</span>{{ form.beginn_minute }}
+        {{ form.beginn_stunde }}<span class="text-ink-2">:</span>{{ form.beginn_minute }}
       </div>
     </div>
     <div>
       <label>Ende</label>
       <div class="flex items-center gap-1">
-        {{ form.ende_stunde }}<span class="text-white/40">:</span>{{ form.ende_minute }}
+        {{ form.ende_stunde }}<span class="text-ink-2">:</span>{{ form.ende_minute }}
       </div>
     </div>
   </div>
@@ -58,11 +58,11 @@
   <div>
     <label>Teilnehmende Gruppen</label>
     <p class="helptext mb-2">Nichts ausgewählt = keine Gruppeneinschränkung.</p>
-    <div class="rounded-xl border border-white/10 bg-p/40 p-3 max-h-40 overflow-y-auto space-y-1
+    <div class="rounded border border-linie bg-flaeche p-3 max-h-40 overflow-y-auto space-y-1
                 [&_ul]:space-y-1 [&_li]:list-none [&_label]:flex [&_label]:items-center
-                [&_label]:gap-2.5 [&_label]:text-sm [&_label]:normal-case [&_label]:tracking-normal
-                [&_label]:text-white/80 [&_label]:m-0
-                [&_input]:!w-4 [&_input]:!h-4 [&_input]:!p-0 [&_input]:accent-[#e8a444]">
+                [&_label]:gap-2.5 [&_label]:text-sm [&_label]:normal-case [&_label]:
+                [&_label]:text-ink [&_label]:m-0
+                [&_input]:!w-4 [&_input]:!h-4 [&_input]:!p-0 [&_input]:accent-[#243B46]">
       {{ form.gruppen }}
     </div>
     {{ form.gruppen.errors }}
@@ -71,18 +71,18 @@
   <div>
     <label>Verantwortliche Betreuer</label>
     <p class="helptext mb-2">Niemand ausgewählt = Aktion gilt für alle Betreuer.</p>
-    <div class="rounded-xl border border-white/10 bg-p/40 p-3 max-h-56 overflow-y-auto space-y-1
+    <div class="rounded border border-linie bg-flaeche p-3 max-h-56 overflow-y-auto space-y-1
                 [&_ul]:space-y-1 [&_li]:list-none [&_label]:flex [&_label]:items-center
-                [&_label]:gap-2.5 [&_label]:text-sm [&_label]:normal-case [&_label]:tracking-normal
-                [&_label]:text-white/80 [&_label]:m-0
-                [&_input]:!w-4 [&_input]:!h-4 [&_input]:!p-0 [&_input]:accent-[#e8a444]">
+                [&_label]:gap-2.5 [&_label]:text-sm [&_label]:normal-case [&_label]:
+                [&_label]:text-ink [&_label]:m-0
+                [&_input]:!w-4 [&_input]:!h-4 [&_input]:!p-0 [&_input]:accent-[#243B46]">
       {{ form.verantwortlich }}
     </div>
     {{ form.verantwortlich.errors }}
   </div>
 
   <button type="submit"
-          class="w-full rounded-xl bg-acc text-p-dark font-medium py-3
+          class="w-full rounded bg-aktion text-aktion-text font-medium py-3
                  active:scale-[0.98] transition-transform">
     Speichern
   </button>
@@ -94,7 +94,7 @@
     {% csrf_token %}
     <input type="hidden" name="loeschen" value="1">
     <button type="submit"
-            class="w-full rounded-xl border border-warn/40 text-warn py-3 text-sm">
+            class="w-full rounded border border-warn-linie text-warn py-3 text-sm">
       Aktion löschen
     </button>
   </form>

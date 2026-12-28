@@ -11,52 +11,52 @@
   <form method="post" novalidate>
     {% csrf_token %}
     <div class="card p-6 mb-5">
-      <div class="section-mono mb-4">Zutat</div>
+      <div class="abschnitt mb-4">Zutat</div>
       <div class="mb-4">
-        <label class="section-mono block mb-1">Name *</label>
+        <label class="beschriftung block mb-1">Name *</label>
         {{ form.name }}
-        {% if form.name.errors %}<div class="text-xs mt-1" style="color:#e07b54">{{ form.name.errors.0 }}</div>{% endif %}
+        {% if form.name.errors %}<div class="text-xs mt-1" style="color:var(--warn)">{{ form.name.errors.0 }}</div>{% endif %}
       </div>
       <div class="mb-4">
-        <label class="section-mono block mb-1">SKF</label>
+        <label class="beschriftung block mb-1">SKF</label>
         {{ form.diet_type }}
       </div>
       <label class="check-label mb-4">{{ form.is_fresh }} Frische Zutat (nicht trocken lagerfähig)</label>
 
-      <div class="mt-4 pt-4" style="border-top:1px solid rgba(240,237,232,0.07);">
-        <div class="section-mono mb-2">Kostenkalkulation</div>
+      <div class="mt-4 pt-4" style="border-top:1px solid var(--linie);">
+        <div class="beschriftung mb-2">Kostenkalkulation</div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="section-mono block mb-1">Preis (€)</label>
+            <label class="beschriftung block mb-1">Preis (€)</label>
             {{ form.price }}
           </div>
           <div>
-            <label class="section-mono block mb-1">Preis-Einheit</label>
+            <label class="beschriftung block mb-1">Preis-Einheit</label>
             {% if not ingredient %}
-            <div class="text-sm" style="padding:8px 0; color:rgba(240,237,232,0.4);">
+            <div class="text-sm" style="padding:8px 0; color:var(--ink-2);">
               – (erst nach dem ersten Speichern verfügbar)
             </div>
             {% elif price_unit_inconsistent %}
-            <div class="text-sm" style="padding:8px 0; color:#e07b54; font-weight:500;">
+            <div class="text-sm" style="padding:8px 0; color:var(--warn); font-weight:500;">
               ⚠ Uneinheitlich verwendet ({{ price_unit_used|join:", " }})
             </div>
             {% elif price_unit %}
             <div class="text-sm" style="padding:8px 0;">{{ price_unit }}</div>
             {% else %}
-            <div class="text-sm" style="padding:8px 0; color:rgba(240,237,232,0.4);">
+            <div class="text-sm" style="padding:8px 0; color:var(--ink-2);">
               – (noch in keinem Rezept verwendet)
             </div>
             {% endif %}
           </div>
         </div>
-        <div class="text-xs mt-2" style="color:rgba(240,237,232,0.35);">
+        <div class="text-xs mt-2" style="color:var(--ink-2);">
           Die Preis-Einheit wird automatisch aus den Rezept-Verwendungen
           dieser Zutat übernommen, nicht manuell ausgewählt. Wird die Zutat
           in mehreren Rezepten mit unterschiedlichen Einheiten verwendet,
           erscheint eine Warnung statt einer Einheit.
         </div>
         {% if price_unit_inconsistent %}
-        <div class="text-xs mt-2" style="color:#e07b54;">
+        <div class="text-xs mt-2" style="color:var(--warn);">
           Der Preis kann erst berechnet werden, wenn alle Rezepte diese
           Zutat in derselben Einheit verwenden. Bitte die betroffenen
           Rezepte vereinheitlichen.
@@ -65,12 +65,12 @@
       </div>
 
       <div class="mt-4">
-        <label class="section-mono block mb-2">Enthaltene Allergene</label>
+        <label class="beschriftung block mb-2">Enthaltene Allergene</label>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           {% for checkbox in form.allergens %}
-          <label style="display:flex; align-items:center; gap:5px; background:rgba(255,255,255,0.04);
-                        border:1px solid rgba(240,237,232,0.09); border-radius:6px; padding:4px 9px;
-                        cursor:pointer; font-size:0.75rem;">
+          <label style="display:flex; align-items:center; gap:5px; background:var(--flaeche);
+                        border:1px solid var(--linie); border-radius:4px; padding:4px 9px;
+                        cursor:pointer; font-size:0.9375rem;">
             {{ checkbox.tag }} {{ checkbox.choice_label }}
           </label>
           {% endfor %}
@@ -78,7 +78,7 @@
       </div>
       {% if form.notes %}
       <div class="mt-4">
-        <label class="section-mono block mb-1">Notiz</label>
+        <label class="beschriftung block mb-1">Notiz</label>
         {{ form.notes }}
       </div>
       {% endif %}

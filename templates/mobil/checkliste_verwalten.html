@@ -2,10 +2,10 @@
 {% block title %}Checkliste verwalten · rundBallenMobil{% endblock %}
 
 {% block content %}
-<h1 class="font-display text-2xl mb-1">
+<h1 class="titel text-2xl mb-1">
   {% if liste %}Checkliste bearbeiten{% else %}Neue Checkliste{% endif %}
 </h1>
-<p class="text-sm text-white/55 mb-5">{{ camp.name }}</p>
+<p class="text-sm text-ink-2 mb-5">{{ camp.name }}</p>
 
 <form method="post" class="space-y-4 mb-7">
   {% csrf_token %}
@@ -23,23 +23,23 @@
     {{ form.sichtbar_fuer }} {{ form.sichtbar_fuer.errors }}
   </div>
   <button type="submit"
-          class="w-full rounded-xl bg-acc text-p-dark font-medium py-3
+          class="w-full rounded bg-aktion text-aktion-text font-medium py-3
                  active:scale-[0.98] transition-transform">
     {% if liste %}Speichern{% else %}Checkliste anlegen{% endif %}
   </button>
 </form>
 
 {% if liste %}
-  <h2 class="text-xs uppercase tracking-widest text-white/45 mb-2">Punkte</h2>
+  <h2 class="text-xs text-ink-2 mb-2">Punkte</h2>
   <div class="space-y-1.5 mb-3">
     {% for punkt in liste.punkte.all %}
-      <div class="flex items-center gap-2 rounded-lg border border-white/10 bg-p/40 px-3 py-2">
+      <div class="flex items-center gap-2 rounded border border-linie bg-flaeche px-3 py-2">
         <span class="text-sm flex-1">{{ punkt.text }}</span>
         <form method="post">
           {% csrf_token %}
           <input type="hidden" name="aktion" value="punkt_loeschen">
           <input type="hidden" name="punkt_id" value="{{ punkt.pk }}">
-          <button type="submit" class="text-warn/60 hover:text-warn px-1" aria-label="Punkt löschen">
+          <button type="submit" class="text-warn hover:text-warn px-1" aria-label="Punkt löschen">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
               <path d="M6 6l12 12M18 6L6 18"/>
             </svg>
@@ -47,7 +47,7 @@
         </form>
       </div>
     {% empty %}
-      <p class="text-sm text-white/40">Noch keine Punkte.</p>
+      <p class="text-sm text-ink-2">Noch keine Punkte.</p>
     {% endfor %}
   </div>
 
@@ -56,21 +56,21 @@
     <input type="hidden" name="aktion" value="punkt_hinzufuegen">
     <input type="text" name="text" placeholder="Neuer Punkt" required class="flex-1">
     <button type="submit"
-            class="shrink-0 rounded-xl bg-acc text-p-dark font-medium px-4 text-sm">
+            class="shrink-0 rounded bg-aktion text-aktion-text font-medium px-4 text-sm">
       Hinzufügen
     </button>
   </form>
 
   <div class="space-y-2.5">
     <a href="{% url 'mobil:checkliste' liste.pk %}"
-       class="block text-center rounded-xl border border-white/20 py-3 text-sm">
+       class="block text-center rounded border border-linie py-3 text-sm">
       Zur Listenansicht
     </a>
     <form method="post" onsubmit="return confirm('Checkliste samt aller Haken wirklich löschen?');">
       {% csrf_token %}
       <input type="hidden" name="aktion" value="loeschen">
       <button type="submit"
-              class="w-full rounded-xl border border-warn/40 text-warn py-3 text-sm">
+              class="w-full rounded border border-warn-linie text-warn py-3 text-sm">
         Checkliste löschen
       </button>
     </form>

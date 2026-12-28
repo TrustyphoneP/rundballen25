@@ -11,7 +11,7 @@
   {% elif poll.status == "open" %}
     <form method="post" action="{% url 'voting:set_status' pk=poll.pk %}" style="display:inline;">
       {% csrf_token %}<input type="hidden" name="action" value="close">
-      <button type="submit" class="btn btn-danger">Abstimmung schliessen</button>
+      <button type="submit" class="btn btn-danger">Abstimmung schließen</button>
     </form>
   {% else %}
     <form method="post" action="{% url 'voting:set_status' pk=poll.pk %}" style="display:inline;">
@@ -32,23 +32,23 @@
     {% elif poll.status == "closed" %}
       <span class="badge badge-muted">Abgeschlossen</span>
     {% else %}
-      <span class="badge badge-blue">Entwurf</span>
+      <span class="badge badge-info">Entwurf</span>
     {% endif %}
-    <span class="text-sm" style="color:rgba(240,237,232,0.5);">
+    <span class="text-sm" style="color:var(--ink-2);">
       {{ total_voters }} Person{% if total_voters != 1 %}en{% endif %} haben abgestimmt
     </span>
-    <span class="section-mono ml-auto">
-      {{ poll.min_votes }}–{{ poll.max_votes }} Gerichte waehlbar
+    <span class="beschriftung ml-auto">
+      {{ poll.min_votes }}–{{ poll.max_votes }} Gerichte wählbar
     </span>
   </div>
 
   {% if poll.status == "open" %}
-  <div class="mt-4 pt-4" style="border-top:1px solid rgba(240,237,232,0.08);">
-    <div class="section-mono mb-2">Abstimmungs-Link — an alle Betreuer senden</div>
+  <div class="mt-4 pt-4" style="border-top:1px solid var(--linie);">
+    <div class="beschriftung mb-2">Abstimmungs-Link, an alle Betreuer senden</div>
     <div class="flex items-center gap-3">
-      <code style="background:rgba(255,255,255,0.06); border:1px solid rgba(240,237,232,0.12);
-                   border-radius:8px; padding:8px 14px; font-size:0.8rem; flex:1;
-                   color:#e8a444; font-family:'DM Mono',monospace; word-break:break-all;">
+      <code style="background:var(--flaeche); border:1px solid var(--linie);
+                   border-radius:4px; padding:8px 14px; font-size:0.9375rem; flex:1;
+                   color:var(--ink); word-break:break-all;">
         {{ vote_url }}
       </code>
       <button onclick="navigator.clipboard.writeText('{{ vote_url }}'); this.textContent='Kopiert!';"
@@ -58,11 +58,11 @@
   {% endif %}
 </div>
 
-<div class="grid gap-6" style="grid-template-columns: 1fr 280px;">
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
 
   <!-- Ergebnisse -->
   <div>
-    <div class="section-mono mb-3">Ergebnisse</div>
+    <div class="abschnitt mb-4">Ergebnisse</div>
     <div class="card overflow-hidden mb-5">
       {% if results %}
       <table>
@@ -82,26 +82,26 @@
               {% if not vr.is_active %}<span class="badge badge-muted ml-2">Inaktiv</span>{% endif %}
             </td>
             <td>
-              <span class="font-display text-xl" style="color:#e8a444;">{{ vr.cnt }}</span>
+              <span class="titel text-xl" style="color:var(--ink);">{{ vr.cnt }}</span>
             </td>
             <td>
-              <div class="h-2 rounded-full overflow-hidden" style="background:rgba(240,237,232,0.08);">
+              <div class="h-2 rounded-full overflow-hidden" style="background:var(--flaeche);">
                 <div class="h-full rounded-full"
-                     style="background:#e8a444; width:{% if max_cnt > 0 %}{% widthratio vr.cnt max_cnt 100 %}{% else %}0{% endif %}%;"></div>
+                     style="background:var(--nav); width:{% if max_cnt > 0 %}{% widthratio vr.cnt max_cnt 100 %}{% else %}0{% endif %}%;"></div>
               </div>
             </td>
             <td>
               <div class="flex gap-1 justify-end">
                 <form method="post" action="{% url 'voting:toggle_recipe' pk=poll.pk recipe_pk=vr.pk %}">
                   {% csrf_token %}
-                  <button type="submit" class="btn btn-ghost" style="padding:3px 8px; font-size:0.65rem;">
+                  <button type="submit" class="btn btn-ghost btn-klein">
                     {% if vr.is_active %}Aus{% else %}Ein{% endif %}
                   </button>
                 </form>
                 <form method="post" action="{% url 'voting:delete_recipe' pk=poll.pk recipe_pk=vr.pk %}"
                       onsubmit="return confirm('Löschen?')">
                   {% csrf_token %}
-                  <button type="submit" class="btn btn-danger" style="padding:3px 8px; font-size:0.65rem;">x</button>
+                  <button type="submit" class="btn btn-danger btn-klein">x</button>
                 </form>
               </div>
             </td>
@@ -111,12 +111,12 @@
         </tbody>
       </table>
       {% else %}
-      <div class="p-10 text-center" style="color:rgba(240,237,232,0.3);">Noch keine Gerichte</div>
+      <div class="p-10 text-center" style="color:var(--ink-2);">Noch keine Gerichte</div>
       {% endif %}
     </div>
 
     <!-- Gericht hinzufügen -->
-    <div class="section-mono mb-3">Gericht manuell hinzufügen</div>
+    <div class="abschnitt mb-4">Gericht manuell hinzufügen</div>
     <div class="card p-5 mb-5">
       <form method="post" action="{% url 'voting:add_recipe' pk=poll.pk %}" class="flex gap-3 flex-wrap">
         {% csrf_token %}
@@ -130,30 +130,30 @@
     <form method="post" action="{% url 'voting:reset_votes' pk=poll.pk %}"
           onsubmit="return confirm('Alle Stimmen wirklich löschen?')">
       {% csrf_token %}
-      <button type="submit" class="btn btn-danger" style="font-size:0.72rem;">Alle Stimmen zurücksetzen</button>
+      <button type="submit" class="btn btn-danger btn-klein">Alle Stimmen zurücksetzen</button>
     </form>
   </div>
 
   <!-- Info -->
   <div>
     <div class="card p-5">
-      <div class="section-mono mb-4">Info</div>
+      <div class="abschnitt mb-4">Info</div>
       <div class="space-y-3 text-sm">
         <div>
-          <div class="section-mono mb-1">Freizeit</div>
+          <div class="beschriftung mb-1">Freizeit</div>
           <span>{{ poll.camp.name }}</span>
         </div>
         <div>
-          <div class="section-mono mb-1">Erstellt</div>
-          <span style="color:rgba(240,237,232,0.5);">{{ poll.created_at|date:"d.m.Y H:i" }}</span>
+          <div class="beschriftung mb-1">Erstellt</div>
+          <span style="color:var(--ink-2);">{{ poll.created_at|date:"d.m.Y H:i" }}</span>
         </div>
         <div>
-          <div class="section-mono mb-1">Gerichte</div>
-          <span class="badge badge-blue">{{ poll.vote_recipes.count }}</span>
+          <div class="beschriftung mb-1">Gerichte</div>
+          <span class="badge badge-info">{{ poll.vote_recipes.count }}</span>
         </div>
         <div>
-          <div class="section-mono mb-1">Abstimmende</div>
-          <span class="font-display text-2xl" style="color:#e8a444;">{{ total_voters }}</span>
+          <div class="beschriftung mb-1">Abstimmende</div>
+          <span class="titel text-2xl" style="color:var(--ink);">{{ total_voters }}</span>
         </div>
       </div>
     </div>

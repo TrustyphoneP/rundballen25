@@ -1,209 +1,138 @@
 {% extends "base/base.html" %}
-{% block title %}{{ recipe.name }} – rundballen25{% endblock %}
+{% block title %}{{ recipe.name }} | rundballen24{% endblock %}
 {% block page_title %}{{ recipe.name }}{% endblock %}
 
+{% block extra_head %}
+<style>
+  .rezept { display:flex; flex-wrap:wrap; margin-inline:calc(-1 * var(--rand)); border-top:1px solid #CFCDC4; }
+  .rezept-zutaten { flex:3 1 560px; min-width:0; background:var(--flaeche); }
+  .rezept-seite { flex:1 1 320px; min-width:0; border-left:1px solid #CFCDC4; }
+  .rezept-zutaten > .kopf { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; min-height:82px; padding:20px var(--rand); }
+  .rezept-zutaten table { min-width:640px; }
+  /* Beide Tabellen: gleiche Kopf- und Zeilenhöhen, damit sie nebeneinander fluchten */
+  .rezept thead th { height:48px; padding-block:9px; }
+  .rezept td, .rezept tbody th { height:47px; padding-block:9px; }
+  .rezept-zutaten tr > :first-child { padding-left:var(--rand); }
+  .rezept-seite > .abschnitt { padding:24px 24px 14px; }
+  .rezept-seite > .abschnitt:first-child { display:flex; align-items:center; min-height:82px; padding-block:20px; }
+  .rezept-seite table { background:var(--flaeche); border-top:1px solid #CFCDC4; }
+  .rezept-seite tr > :first-child { padding-left:24px; }
+  .rezept-seite p { padding:0 24px 4px; color:var(--ink-2); }
+</style>
+{% endblock %}
+
 {% block topbar_actions %}
-  <a href="{% url 'recipes:edit' pk=recipe.pk %}" class="btn btn-ghost">Bearbeiten</a>
   <a href="{% url 'recipes:list' %}" class="btn btn-ghost">Zur Liste</a>
+  <a href="{% url 'recipes:edit' pk=recipe.pk %}" class="btn btn-primary">Bearbeiten</a>
 {% endblock %}
 
 {% block content %}
-<div class="grid gap-5" style="grid-template-columns: 1fr 300px;">
+
+<!-- Eckdaten -->
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1" style="margin-top:-6px; font-size:1.0625rem;">
+  {% if recipe.category %}<span>{{ recipe.category }}</span>{% endif %}
+  {% if has_meat %}<span class="badge badge-warn" style="margin:0;">Fleisch</span>
+  {% elif recipe.is_vegan %}<span class="badge badge-ok" style="margin:0;">Vegan</span>
+  {% elif recipe.is_vegetarian %}<span class="badge badge-ok badge-hohl" style="margin:0;">Vegetarisch</span>{% endif %}
+  <span>Basis {{ recipe.base_servings }} Personen</span>
+  {% if recipe.prep_time_min %}<span>Zubereitung {{ recipe.prep_time_min }} Min.</span>{% endif %}
+  {% if recipe.cook_time_min %}<span>Kochzeit {{ recipe.cook_time_min }} Min.</span>{% endif %}
+</div>
+{% if recipe.description %}
+<p style="max-width:720px; margin-top:12px; font-size:1.0625rem; line-height:1.5; color:var(--ink-2); white-space:pre-line;">{{ recipe.description }}</p>
+{% endif %}
+
+<div class="rezept" style="margin-top:26px;">
 
   <!-- Zutaten -->
-  <div>
-    <!-- Mengen-Skalierung -->
-    <div class="card p-5 mb-5">
-      <div class="flex items-center gap-4 flex-wrap">
-        <div class="section-mono">Skalierung</div>
-        <div class="flex items-center gap-2">
-          <span class="text-sm" style="color:rgba(240,237,232,0.5);">Basis:</span>
-          <span class="badge badge-muted">{{ recipe.base_servings }} Pers.</span>
-        </div>
-        <form method="get" class="flex items-center gap-2 ml-auto">
-          <label class="section-mono">Berechnen für</label>
-          <input type="number" name="persons" value="{{ persons }}" min="1" max="500"
-                 style="width:70px; text-align:center;">
-          <span class="section-mono">Personen</span>
-          <button type="submit" class="btn btn-ghost" style="padding:5px 12px;font-size:0.72rem;">
-            Berechnen
-          </button>
-        </form>
-      </div>
-      {% if persons != recipe.base_servings %}
-      <div class="mt-3 text-xs" style="color:#e8a444;">
-        Faktor: {{ persons }} / {{ recipe.base_servings }} =
-        {% widthratio persons recipe.base_servings 1 %}&times;
-        (Mengen sind auf {{ persons }} Personen skaliert)
-      </div>
-      {% endif %}
+  <div class="rezept-zutaten">
+    <div class="kopf">
+      <h2 class="abschnitt flex-1">Zutaten</h2>
+      <!-- Mengen-Skalierung -->
+      <form method="get" class="flex flex-wrap items-center gap-3">
+        <label for="persons" class="font-medium">Personen</label>
+        <input type="number" id="persons" name="persons" value="{{ persons }}" min="1" max="500"
+               class="ziffern font-bold" style="width:90px; text-align:center;">
+        <button type="submit" class="btn btn-dunkel" style="min-height:42px;">Berechnen</button>
+        {% if persons != recipe.base_servings %}
+        <a href="{% url 'recipes:detail' pk=recipe.pk %}" class="btn btn-text">Auf Basis</a>
+        {% endif %}
+      </form>
     </div>
 
-    <!-- Zutatentabelle -->
-    <div class="card overflow-hidden mb-5">
-      <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.07);">
-        <span class="section-mono">Zutaten für {{ persons }} Personen</span>
-      </div>
-      {% if scaled %}
+    {% if scaled %}
+    <div style="overflow-x:auto; border-block:1px solid #CFCDC4;">
       <table>
         <thead>
           <tr>
-            <th>Zutat</th>
-            <th>Menge</th>
-            <th>Einheit</th>
-            <th>Allergene</th>
-            <th>Hinweis</th>
+            <th scope="col">Zutat</th>
+            <th scope="col" class="text-right whitespace-nowrap">Für {{ persons }} Pers.</th>
+            <th scope="col">Allergene</th>
+            <th scope="col">Hinweis</th>
           </tr>
         </thead>
         <tbody>
           {% for item in scaled %}
           <tr>
-            <td class="font-medium">{{ item.ingredient.name }}</td>
-            <td class="font-mono" style="color:#e8a444;">
-              {% if item.amount >= 1000 and item.unit == "g" %}
-                {{ item.amount|floatformat:"-1" }}
-              {% elif item.amount < 0.1 %}
-                {{ item.amount|floatformat:"2" }}
-              {% else %}
-                {{ item.amount|floatformat:"-1" }}
-              {% endif %}
-            </td>
-            <td>
-              {% if item.amount >= 1000 and item.unit == "g" %}
-                <span class="badge badge-blue">kg*</span>
-              {% else %}
-                {{ item.unit }}
-              {% endif %}
-            </td>
-            <td>
-              <div class="flex flex-wrap gap-1">
-                {% for a in item.ingredient.allergens.all %}
-                  <span class="badge badge-warn" style="font-size:0.58rem;">{{ a.short_code }}</span>
-                {% endfor %}
-              </div>
-            </td>
-            <td style="color:rgba(240,237,232,0.45); font-size:0.75rem;">{{ item.note }}</td>
+            <th scope="row">{{ item.ingredient.name }}</th>
+            <td class="text-right ziffern whitespace-nowrap font-semibold">{% if item.amount < 0.1 %}{{ item.amount|floatformat:"2" }}{% else %}{{ item.amount|floatformat:"-1g" }}{% endif %} {{ item.unit }}</td>
+            <td style="color:var(--warn);">{% for a in item.ingredient.allergens.all %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+            <td style="color:var(--ink-2);">{{ item.note }}</td>
           </tr>
           {% endfor %}
         </tbody>
+        <tfoot>
+          <tr>
+            <td>Gesamt: {{ scaled|length }} Zutat{{ scaled|length|pluralize:"en" }}</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tfoot>
       </table>
-      <div class="px-5 py-3 section-mono" style="border-top:1px solid rgba(240,237,232,0.07);">
-        {{ scaled|length }} Zutaten
-        {% if persons != recipe.base_servings %}
-        &nbsp;·&nbsp; skaliert von {{ recipe.base_servings }} auf {{ persons }} Pers.
-        {% endif %}
-      </div>
-      {% else %}
-      <div class="p-10 text-center" style="color:rgba(240,237,232,0.35);">
-        Noch keine Zutaten erfasst.
-        <a href="{% url 'recipes:edit' pk=recipe.pk %}" style="color:#e8a444;">Jetzt hinzufügen</a>
-      </div>
-      {% endif %}
     </div>
-
-    {% if recipe.notes %}
-    <div class="card p-5">
-      <div class="section-mono mb-3">Küchen-Hinweise</div>
-      <div class="text-sm leading-relaxed" style="color:rgba(240,237,232,0.7); white-space:pre-line;">{{ recipe.notes }}</div>
+    {% else %}
+    <div class="text-center" style="padding:40px; border-top:1px solid #CFCDC4; color:var(--ink-2);">
+      Noch keine Zutaten erfasst.
+      <a href="{% url 'recipes:edit' pk=recipe.pk %}" class="textlink">Jetzt hinzufügen</a>
     </div>
     {% endif %}
   </div>
 
   <!-- Rechte Spalte -->
-  <div>
-    <div class="card p-5 mb-5">
-      <div class="section-mono mb-4">Details</div>
-      <div class="space-y-3">
-        {% if recipe.category %}
-        <div>
-          <div class="section-mono mb-1">Kategorie</div>
-          <span class="badge badge-muted">{{ recipe.category }}</span>
-        </div>
-        {% endif %}
-        <div>
-          <div class="section-mono mb-1">SKF</div>
-          <div class="flex gap-1 flex-wrap">
-            {% if has_meat %}
-  <span class="badge badge-warn">Fleisch</span>
-{% endif %}
-{% if is_fully_vegan %}
-  <span class="badge badge-ok">Vegan</span>
-{% elif has_vegetarian %}
-  <span class="badge badge-ok">Vegetarisch</span>
-{% endif %}
-{% if not has_meat and not is_fully_vegan and not has_vegetarian %}
-  <span style="color:rgba(240,237,232,0.3); font-size:0.75rem;">Keine Einschränkung</span>
-{% endif %}
-          </div>
-          {% if skf_affected %}
-          <div class="mt-3">
-            <div class="section-mono mb-1" style="color:#e07b54;">Betroffene SKF-Teilis</div>
-            <div class="flex flex-col gap-1">
-              {% for p in skf_affected %}
-                <a href="{% url 'camps:participant_detail' pk=p.pk %}"
-                   style="color:#e07b54; font-size:0.82rem; text-decoration:none;">
-                  {{ p.full_name }}
-                  <span style="color:rgba(240,237,232,0.35); font-size:0.7rem;">
-                    {% for flag in p.diet_flags %}{{ flag }}{% if not forloop.last %}, {% endif %}{% endfor %}
-                  </span>
-                </a>
-              {% endfor %}
-            </div>
-          </div>
-          {% endif %}
-        </div>
-        {% if recipe.prep_time_min or recipe.cook_time_min %}
-        <div>
-          <div class="section-mono mb-1">Zeit</div>
-          <div class="text-sm" style="color:rgba(240,237,232,0.6);">
-            {% if recipe.prep_time_min %}Zubereitung: {{ recipe.prep_time_min }} Min.{% endif %}
-            {% if recipe.prep_time_min and recipe.cook_time_min %} &nbsp;+&nbsp; {% endif %}
-            {% if recipe.cook_time_min %}Kochen: {{ recipe.cook_time_min }} Min.{% endif %}
-          </div>
-        </div>
-        {% endif %}
-      </div>
-    </div>
-
-    {% if all_allergens %}
-    <div class="card p-5 mb-5">
-      <div class="section-mono mb-3">Enthaltene Allergene</div>
-      <div class="flex flex-wrap gap-1">
-        {% for a in all_allergens %}
-          <span class="badge badge-warn">{{ a.name }}</span>
+  <div class="rezept-seite">
+    {% if active_camp %}
+    <h2 class="abschnitt">Betroffene Teilis</h2>
+    {% if affected or skf_affected %}
+    <table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Grund</th></tr></thead>
+      <tbody>
+        {% for entry in affected %}
+        <tr>
+          <th scope="row"><a href="{% url 'camps:participant_detail' pk=entry.person.pk %}" class="textlink">{{ entry.person.full_name }}</a></th>
+          <td>{% for a in entry.allergens %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+        </tr>
         {% endfor %}
-      </div>
-      <!-- Betroffene Teilnehmer -->
-      {% if active_camp %}
-      <div class="mt-4 pt-4" style="border-top:1px solid rgba(240,237,232,0.07);">
-        <div class="section-mono mb-2">Betroffene Teilnehmer</div>
-        {% if affected %}
-          <div class="flex flex-col gap-1">
-            {% for entry in affected %}
-              <a href="{% url 'camps:participant_detail' pk=entry.person.pk %}"
-                 style="color:#e07b54; font-size:0.82rem; text-decoration:none;">
-                {{ entry.person.full_name }}
-              </a>
-            {% endfor %}
-          </div>
-        {% else %}
-          <div class="text-sm" style="color:rgba(240,237,232,0.35);">Keine betroffenen Teilnehmer.</div>
-        {% endif %}
-      </div>
-      {% endif %}
-    </div>
+        {% for p in skf_affected %}
+        <tr>
+          <th scope="row"><a href="{% url 'camps:participant_detail' pk=p.pk %}" class="textlink">{{ p.full_name }}</a></th>
+          <td>{% for flag in p.diet_flags %}{{ flag }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
     {% else %}
-    <div class="card p-5 mb-5">
-      <div class="section-mono mb-2">Allergene</div>
-      <div class="text-sm" style="color:rgba(240,237,232,0.35);">Keine Allergene angegeben</div>
-    </div>
+    <p>Keine betroffenen Teilis.</p>
+    {% endif %}
     {% endif %}
 
-    <div class="card p-4">
-      <a href="{% url 'recipes:edit' pk=recipe.pk %}" class="btn btn-ghost"
-         style="width:100%; justify-content:center; display:flex;">Bearbeiten</a>
-    </div>
-  </div>
+    <h2 class="abschnitt">Enthaltene Allergene</h2>
+    <p style="color:var(--ink);">{% for a in all_allergens %}{{ a.name }}{% if not forloop.last %}, {% endif %}{% empty %}<span style="color:var(--ink-2);">Keine Allergene angegeben</span>{% endfor %}</p>
 
+    {% if recipe.notes %}
+    <h2 class="abschnitt">Küchen-Hinweise</h2>
+    <p style="color:var(--ink); white-space:pre-line; line-height:1.5; padding-bottom:28px;">{{ recipe.notes }}</p>
+    {% endif %}
+  </div>
 </div>
 {% endblock %}

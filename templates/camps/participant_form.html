@@ -14,33 +14,33 @@
 
     <!-- Grunddaten -->
     <div class="card p-6 mb-5">
-      <div class="section-mono mb-4">Grunddaten</div>
+      <div class="abschnitt mb-4">Grunddaten</div>
       <div class="grid grid-cols-2 gap-4 mb-4">
         <div>
-          <label class="section-mono block mb-1">Vorname</label>
+          <label class="beschriftung block mb-1">Vorname</label>
           {{ form.first_name }}
           {% if form.first_name.errors %}
-            <div class="text-xs mt-1" style="color:#e07b54;">{{ form.first_name.errors.0 }}</div>
+            <div class="text-xs mt-1" style="color:var(--warn);">{{ form.first_name.errors.0 }}</div>
           {% endif %}
         </div>
         <div>
-          <label class="section-mono block mb-1">Nachname</label>
+          <label class="beschriftung block mb-1">Nachname</label>
           {{ form.last_name }}
           {% if form.last_name.errors %}
-            <div class="text-xs mt-1" style="color:#e07b54;">{{ form.last_name.errors.0 }}</div>
+            <div class="text-xs mt-1" style="color:var(--warn);">{{ form.last_name.errors.0 }}</div>
           {% endif %}
         </div>
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <label class="section-mono block mb-1">Typ</label>
+          <label class="beschriftung block mb-1">Typ</label>
           {{ form.person_type }}
         </div>
         <div>
-  <label class="section-mono block mb-1">Geburtsdatum</label>
+  <label class="beschriftung block mb-1">Geburtsdatum</label>
   {{ form.date_of_birth }}
   {% if person.age_at_camp %}
-    <div class="text-xs mt-1" style="color:rgba(240,237,232,0.4);">
+    <div class="text-xs mt-1" style="color:var(--ink-2);">
       Alter bei Freizeit: {{ person.age_at_camp }} Jahre
     </div>
   {% endif %}
@@ -50,7 +50,7 @@
 
     <!-- SKF -->
     <div class="card p-6 mb-5">
-      <div class="section-mono mb-4">SKF</div>
+      <div class="abschnitt mb-4">SKF</div>
       <div class="grid grid-cols-2 gap-3">
         <label class="check-label">
           {{ form.is_vegan }} Vegan
@@ -69,7 +69,7 @@
 
     <!-- Unverträglichkeiten -->
     <div class="card p-6 mb-5">
-      <div class="section-mono mb-4">Allergien &amp; Unverträglichkeiten</div>
+      <div class="abschnitt mb-4">Allergien &amp; Unverträglichkeiten</div>
       <div class="grid grid-cols-2 gap-y-2 gap-x-4 mb-4">
         {% for checkbox in form.intolerances %}
         <label class="check-label">
@@ -78,9 +78,9 @@
         {% endfor %}
       </div>
       <div class="mt-4">
-        <label class="section-mono block mb-1">Zusatzhinweise (Freitext)</label>
+        <label class="beschriftung block mb-1">Zusatzhinweise (Freitext)</label>
         {{ form.intolerance_notes }}
-        <div class="text-xs mt-1" style="color:rgba(240,237,232,0.35);">
+        <div class="text-xs mt-1" style="color:var(--ink-2);">
           Für Besonderheiten die nicht in die Checkboxen passen
         </div>
       </div>
@@ -88,7 +88,7 @@
 
     <!-- Notizen -->
     <div class="card p-6 mb-6">
-      <div class="section-mono mb-4">Sonstige Notizen</div>
+      <div class="abschnitt mb-4">Sonstige Notizen</div>
       {{ form.notes }}
     </div>
 

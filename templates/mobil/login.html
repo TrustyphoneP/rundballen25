@@ -6,14 +6,14 @@
 <div class="flex flex-col justify-center min-h-[70vh]">
 
   <div class="text-center mb-10">
-    <div class="font-display text-3xl mb-2">
-      rund<span class="text-acc">Ballen</span>Mobil
+    <div class="titel text-3xl mb-2">
+      rund<span class="text-nav">Ballen</span>Mobil
     </div>
-    <p class="text-sm text-white/50">Dein Plan für die Freizeit</p>
+    <p class="text-sm text-ink-2">Dein Plan für die Freizeit</p>
   </div>
 
   {% if error %}
-    <div class="rounded-lg px-3 py-2 text-sm mb-4 bg-warn/15 border border-warn/40 text-warn">
+    <div class="rounded px-3 py-2 text-sm mb-4 bg-warn-bg border border-warn-linie text-warn">
       {{ error }}
     </div>
   {% endif %}
@@ -31,19 +31,19 @@
              autocomplete="current-password" required>
     </div>
     <button type="submit"
-            class="w-full rounded-xl bg-acc text-p-dark font-medium py-3 mt-2
+            class="w-full rounded bg-aktion text-aktion-text font-medium py-3 mt-2
                    active:scale-[0.98] transition-transform">
       Anmelden
     </button>
   </form>
 
-  <p class="text-sm text-white/45 text-center mt-6">
+  <p class="text-sm text-ink-2 text-center mt-6">
     Neu hier?
-    <a href="{% url 'mobil:registrieren' %}" class="text-acc underline underline-offset-2">
+    <a href="{% url 'mobil:registrieren' %}" class="text-nav underline underline-offset-2">
       Mit Zugangscode registrieren
     </a>
   </p>
-  <p class="text-xs text-white/35 text-center mt-3">
+  <p class="text-xs text-ink-2 text-center mt-3">
     Den Code bekommst du von der Freizeitleitung.
   </p>
 </div>

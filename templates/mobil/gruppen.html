@@ -2,36 +2,36 @@
 {% block title %}Gruppen · rundBallenMobil{% endblock %}
 
 {% block content %}
-<h1 class="font-display text-2xl mb-1">Gruppen</h1>
-<p class="text-sm text-white/55 mb-5">{{ camp.name }} · Zugangscode, Gruppen, Rollen.</p>
+<h1 class="titel text-2xl mb-1">Gruppen</h1>
+<p class="text-sm text-ink-2 mb-5">{{ camp.name }} · Zugangscode, Gruppen, Rollen.</p>
 
 <!-- Zugangscode -->
-<h2 class="text-xs uppercase tracking-widest text-white/45 mb-2">Zugangscode</h2>
-<div class="rounded-xl border border-white/10 bg-p/40 p-3.5 mb-7">
+<h2 class="text-xs text-ink-2 mb-2">Zugangscode</h2>
+<div class="rounded border border-linie bg-flaeche p-3.5 mb-7">
   {% if zugang %}
     <div class="flex items-center justify-between gap-2 mb-3">
       <div>
-        <span class="font-mono text-lg tracking-widest text-acc">{{ zugang.code }}</span>
-        <span class="text-[0.65rem] uppercase tracking-wide ml-2 rounded-full border px-2 py-0.5
-                     {% if zugang.aktiv %}border-ok/40 text-ok{% else %}border-warn/40 text-warn{% endif %}">
+        <span class="ziffern text-lg text-nav">{{ zugang.code }}</span>
+        <span class="text-xs ml-2 rounded-full border px-2 py-0.5
+                     {% if zugang.aktiv %}border-ok-linie text-ok{% else %}border-warn-linie text-warn{% endif %}">
           {% if zugang.aktiv %}Registrierung offen{% else %}Geschlossen{% endif %}
         </span>
       </div>
       <form method="post">
         {% csrf_token %}
         <input type="hidden" name="aktion" value="code_toggle">
-        <button type="submit" class="text-xs text-white/60 underline underline-offset-2">
+        <button type="submit" class="text-xs text-ink-2 underline underline-offset-2">
           {% if zugang.aktiv %}Schließen{% else %}Öffnen{% endif %}
         </button>
       </form>
     </div>
-    <p class="text-xs text-white/45 mb-3">
+    <p class="text-xs text-ink-2 mb-3">
       Mit diesem Code können sich Betreuer unter
-      <span class="font-mono">rundballen24.de/mobil/registrieren/</span>
+      <span class="ziffern">rundballen24.de/mobil/registrieren/</span>
       selbst registrieren und sind automatisch mit dieser Freizeit verbunden.
     </p>
   {% else %}
-    <p class="text-xs text-white/45 mb-3">
+    <p class="text-xs text-ink-2 mb-3">
       Noch kein Zugangscode. Lege einen fest oder lass einen generieren.
     </p>
   {% endif %}
@@ -41,14 +41,14 @@
       <input type="hidden" name="aktion" value="code_setzen">
       <input type="text" name="code" placeholder="Eigenen Code festlegen"
              autocapitalize="characters" class="flex-1">
-      <button type="submit" class="shrink-0 rounded-lg border border-white/20 px-3 text-xs">
+      <button type="submit" class="shrink-0 rounded border border-linie px-3 text-xs">
         Speichern
       </button>
     </form>
     <form method="post">
       {% csrf_token %}
       <input type="hidden" name="aktion" value="code_generieren">
-      <button type="submit" class="rounded-lg bg-acc text-p-dark font-medium px-3 text-xs h-full">
+      <button type="submit" class="rounded bg-aktion text-aktion-text font-medium px-3 text-xs h-full">
         Generieren
       </button>
     </form>
@@ -64,52 +64,52 @@
     {{ form.name.errors }}
   </div>
   <button type="submit"
-          class="shrink-0 rounded-xl bg-acc text-p-dark font-medium px-4 text-sm">
+          class="shrink-0 rounded bg-aktion text-aktion-text font-medium px-4 text-sm">
     Anlegen
   </button>
 </form>
 
 <!-- Bestehende Gruppen -->
-<h2 class="text-xs uppercase tracking-widest text-white/45 mb-2">Gruppen</h2>
+<h2 class="text-xs text-ink-2 mb-2">Gruppen</h2>
 <div class="space-y-2 mb-7">
   {% for gruppe in gruppen %}
-    <div class="rounded-xl border border-white/10 bg-p/40 p-3.5">
+    <div class="rounded border border-linie bg-flaeche p-3.5">
       <div class="flex items-center justify-between gap-2">
         <div class="font-medium">{{ gruppe.name }}</div>
         <form method="post" onsubmit="return confirm('Gruppe wirklich löschen? Die Zuordnungen der Betreuer werden entfernt.');">
           {% csrf_token %}
           <input type="hidden" name="aktion" value="loeschen">
           <input type="hidden" name="gruppe_id" value="{{ gruppe.pk }}">
-          <button type="submit" class="text-warn/70 hover:text-warn text-xs">Löschen</button>
+          <button type="submit" class="text-warn hover:text-warn text-xs">Löschen</button>
         </form>
       </div>
       <div class="flex flex-wrap gap-1 mt-2">
         {% for m in gruppe.mitglieder.all %}
-          <span class="text-[0.7rem] rounded-full border border-white/15 text-white/60 px-2 py-0.5">
+          <span class="text-xs rounded-full border border-linie text-ink-2 px-2 py-0.5">
             {{ m.user.first_name|default:m.user.username }}
           </span>
         {% empty %}
-          <span class="text-xs text-white/30">Noch keine Betreuer zugeordnet.</span>
+          <span class="text-xs text-ink-2">Noch keine Betreuer zugeordnet.</span>
         {% endfor %}
       </div>
     </div>
   {% empty %}
-    <p class="text-sm text-white/40">Noch keine Gruppen angelegt.</p>
+    <p class="text-sm text-ink-2">Noch keine Gruppen angelegt.</p>
   {% endfor %}
 </div>
 
 <!-- Betreuer zuordnen -->
-<h2 class="text-xs uppercase tracking-widest text-white/45 mb-2">Betreuer zuordnen</h2>
+<h2 class="text-xs text-ink-2 mb-2">Betreuer zuordnen</h2>
 <div class="space-y-2">
   {% for m in mitglieder %}
     <form method="post"
-          class="rounded-t-xl border border-white/10 bg-p/40 p-3 flex items-center gap-3">
+          class="rounded-t border border-linie bg-flaeche p-3 flex items-center gap-3">
       {% csrf_token %}
       <input type="hidden" name="aktion" value="zuordnen">
       <input type="hidden" name="mitglied_id" value="{{ m.pk }}">
       <div class="flex-1 min-w-0">
         <div class="text-sm truncate">{{ m.user.get_full_name|default:m.user.username }}</div>
-        <div class="text-[0.65rem] text-white/40">{{ m.user.username }} · {{ m.user.get_role_display }}</div>
+        <div class="text-xs text-ink-2">{{ m.user.username }} · {{ m.user.get_role_display }}</div>
       </div>
       <select name="gruppe_id" class="!w-32 shrink-0 text-sm" onchange="this.form.submit()">
         <option value="">Keine Gruppe</option>
@@ -119,14 +119,14 @@
           </option>
         {% endfor %}
       </select>
-      <noscript><button type="submit" class="text-acc text-xs">OK</button></noscript>
+      <noscript><button type="submit" class="text-nav text-xs">OK</button></noscript>
     </form>
-    <form method="post" class="rounded-b-xl border border-t-0 border-white/10 bg-p/20 px-3 py-2
+    <form method="post" class="rounded-b border border-t-0 border-linie bg-flaeche px-3 py-2
                                flex items-center gap-3 -mt-2 mb-2">
       {% csrf_token %}
       <input type="hidden" name="aktion" value="rolle_setzen">
       <input type="hidden" name="mitglied_id" value="{{ m.pk }}">
-      <span class="text-[0.65rem] uppercase tracking-wide text-white/40 flex-1">Rolle</span>
+      <span class="text-xs text-ink-2 flex-1">Rolle</span>
       <select name="rolle" class="!w-32 shrink-0 text-sm" onchange="this.form.submit()"
               {% if m.user.is_admin and not request.user.is_admin %}disabled{% endif %}>
         {% for wert, name in rollen %}
@@ -136,10 +136,10 @@
           <option selected>Admin (root)</option>
         {% endif %}
       </select>
-      <noscript><button type="submit" class="text-acc text-xs">OK</button></noscript>
+      <noscript><button type="submit" class="text-nav text-xs">OK</button></noscript>
     </form>
   {% empty %}
-    <p class="text-sm text-white/40">
+    <p class="text-sm text-ink-2">
       Noch keine Betreuer mit dieser Freizeit verbunden.
     </p>
   {% endfor %}

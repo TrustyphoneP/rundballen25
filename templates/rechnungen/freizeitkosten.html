@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<div class="section-mono mb-5">
+<div class="beschriftung mb-5">
   {{ camp.name }} · {{ camp.start_date|date:"d.m.Y" }} – {{ camp.end_date|date:"d.m.Y" }}
   · {{ personen }} Personen · {{ tage }} Tage
 </div>
@@ -17,22 +17,22 @@
 {% endif %}
 
 <!-- Kennzahlen -->
-<div class="grid gap-4 mb-6" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+<div class="kennzahlen grid gap-4 mb-6" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
   <div class="card px-5 py-4">
-    <div class="section-mono mb-1">Geplant (Einkaufsliste)</div>
-    <div class="font-display text-2xl">{{ kosten.summe|euro }}</div>
+    <div class="beschriftung mb-1">Geplant (Einkaufsliste)</div>
+    <div class="titel text-2xl">{{ kosten.summe|euro }}</div>
   </div>
   <div class="card px-5 py-4">
-    <div class="section-mono mb-1">Ist (Belege)</div>
-    <div class="font-display text-2xl">{{ ist_summe|euro }}</div>
+    <div class="beschriftung mb-1">Ist (Belege)</div>
+    <div class="titel text-2xl">{{ ist_summe|euro }}</div>
   </div>
   <div class="card px-5 py-4">
-    <div class="section-mono mb-1">Pro Person</div>
-    <div class="font-display text-2xl">{{ pro_person|euro }}</div>
+    <div class="beschriftung mb-1">Pro Person</div>
+    <div class="titel text-2xl">{{ pro_person|euro }}</div>
   </div>
   <div class="card px-5 py-4">
-    <div class="section-mono mb-1">Pro Person &amp; Tag</div>
-    <div class="font-display text-2xl">{{ pro_person_tag|euro }}</div>
+    <div class="beschriftung mb-1">Pro Person &amp; Tag</div>
+    <div class="titel text-2xl">{{ pro_person_tag|euro }}</div>
   </div>
 </div>
 
@@ -52,7 +52,7 @@
       {% for quelle, betrag in kosten.quellen %}
       <tr>
         <td>{{ quelle }}</td>
-        <td class="text-right font-mono">{{ betrag|euro }}</td>
+        <td class="text-right ziffern">{{ betrag|euro }}</td>
       </tr>
       {% endfor %}
     </tbody>
@@ -61,18 +61,18 @@
 {% endif %}
 
 <!-- Je Lieferung -->
-<div class="grid gap-6" style="grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));">
+<div class="grid gap-6" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));">
   {% for lf in kosten.lieferungen %}
   <div class="card overflow-hidden">
-    <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.08);">
+    <div class="px-5 py-4 border-b" style="border-color:var(--linie);">
       <div class="flex items-start justify-between">
         <div>
-          <div class="font-display text-lg">{{ lf.label }}</div>
-          <div class="section-mono mt-1">{{ lf.datum|date:"l, d. F Y" }}</div>
+          <div class="titel text-lg">{{ lf.label }}</div>
+          <div class="beschriftung mt-1">{{ lf.datum|date:"l, d. F Y" }}</div>
         </div>
-        <span class="badge badge-blü">{{ lf.summe|euro }}</span>
+        <span class="badge badge-info">{{ lf.summe|euro }}</span>
       </div>
-      <div class="text-xs mt-2" style="color:rgba(240,237,232,0.45);">{{ lf.beschreibung }}</div>
+      <div class="text-xs mt-2" style="color:var(--ink-2);">{{ lf.beschreibung }}</div>
     </div>
     <div style="max-height:400px; overflow-y:auto;">
       <table>
@@ -81,17 +81,17 @@
           <tr>
             <td>
               {{ p.name }}
-              <div class="text-xs" style="color:rgba(240,237,232,0.35);">{{ p.source }}</div>
+              <div class="text-xs" style="color:var(--ink-2);">{{ p.source }}</div>
             </td>
-            <td class="text-xs whitespace-nowrap" style="color:rgba(240,237,232,0.5);">
+            <td class="text-xs whitespace-nowrap" style="color:var(--ink-2);">
               {{ p.amount|menge:p.unit }}
             </td>
-            <td class="text-right font-mono whitespace-nowrap">
+            <td class="text-right ziffern whitespace-nowrap">
               {% if p.kosten is not None %}{{ p.kosten|euro }}{% else %}<span class="badge badge-warn">o. Preis</span>{% endif %}
             </td>
           </tr>
           {% empty %}
-          <tr><td class="text-center" style="color:rgba(240,237,232,0.4);">Keine Positionen.</td></tr>
+          <tr><td class="text-center" style="color:var(--ink-2);">Keine Positionen.</td></tr>
           {% endfor %}
         </tbody>
       </table>

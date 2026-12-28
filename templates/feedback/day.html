@@ -4,14 +4,14 @@
 
 {% block extra_head %}
 <style>
-  /* Schieberegler im Dark Theme */
+  /* Schieberegler */
   input[type="range"] {
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
     height: 6px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.14);
+    border-radius: 3px;
+    background: var(--linie-stark);
     outline: none;
   }
   input[type="range"]::-webkit-slider-thumb {
@@ -19,17 +19,17 @@
     appearance: none;
     width: 30px; height: 30px;
     border-radius: 50%;
-    background: #e8a444;
-    border: 3px solid #122f38;
-    box-shadow: 0 0 0 2px rgba(232,164,68,0.5);
+    background: var(--nav);
+    border: 3px solid var(--flaeche);
+    box-shadow: 0 0 0 2px rgba(36,59,70,.16);
     cursor: pointer;
   }
   input[type="range"]::-moz-range-thumb {
     width: 26px; height: 26px;
     border-radius: 50%;
-    background: #e8a444;
-    border: 3px solid #122f38;
-    box-shadow: 0 0 0 2px rgba(232,164,68,0.5);
+    background: var(--nav);
+    border: 3px solid var(--flaeche);
+    box-shadow: 0 0 0 2px rgba(36,59,70,.16);
     cursor: pointer;
   }
 </style>
@@ -38,36 +38,36 @@
 {% block content %}
 
   <a href="{% url 'feedback:home' %}"
-     class="inline-flex items-center gap-1.5 text-sm text-white/50 mb-5">
+     class="inline-flex items-center gap-1.5 text-sm text-ink-2 mb-5">
     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
     </svg>
     Zurück zur Übersicht
   </a>
 
-  <div class="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-white/40 mb-1">
+  <div class="ziffern text-xs text-ink-2 mb-1">
     {{ day.date|date:"l, d.m.Y" }}
   </div>
-  <h1 class="font-display text-2xl mb-6">{{ main.name }}</h1>
+  <h1 class="titel text-2xl mb-6">{{ main.name }}</h1>
 
-  <div class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-5 mb-5">
+  <div class="rounded border border-linie bg-flaeche px-4 py-5 mb-5">
     <div class="flex items-baseline justify-between mb-4">
       <label class="!mb-0">Deine Bewertung</label>
-      <span id="rating-number" class="font-display text-3xl text-acc">5</span>
+      <span id="rating-number" class="titel text-3xl text-nav">5</span>
     </div>
 
     <input type="range" min="1" max="10" step="1" value="5" id="rating-slider"
            aria-label="Bewertung von 1 bis 10">
 
-    <div class="flex justify-between mt-2 font-mono text-[0.6rem] text-white/35">
+    <div class="flex justify-between mt-2 ziffern text-xs text-ink-2">
       <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
       <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
     </div>
 
     <div id="rating-text"
          class="mt-4 min-h-[3.5rem] flex items-center justify-center text-center
-                rounded-lg bg-acc-dim border border-acc-brd px-3 py-2.5
-                text-sm text-acc leading-snug">
+                rounded bg-tint border border-linie px-3 py-2.5
+                text-sm text-nav leading-snug">
     </div>
   </div>
 
@@ -78,7 +78,7 @@
   </div>
 
   <button type="button" id="save-btn"
-          class="w-full rounded-xl bg-acc text-p-dark font-semibold py-3.5 text-base
+          class="w-full rounded bg-aktion text-aktion-text font-semibold py-3.5 text-base
                  active:brightness-90 transition">
     Speichern
   </button>

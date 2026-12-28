@@ -4,7 +4,7 @@
 
 {% block content %}
 
-<div class="section-mono mb-5">{{ camp.name }} · Kassenbons &amp; A4-Rechnungen</div>
+<div class="beschriftung mb-5">{{ camp.name }} · Kassenbons &amp; A4-Rechnungen</div>
 
 <div class="card px-5 py-5 max-w-xl">
   <form method="post" enctype="multipart/form-data"
@@ -13,7 +13,7 @@
 
     <label class="block text-sm mb-2" for="{{ form.bilder.id_for_label }}">Belegfotos</label>
     {{ form.bilder }}
-    <p class="text-xs mt-2" style="color:rgba(240,237,232,0.45);">
+    <p class="text-xs mt-2" style="color:var(--ink-2);">
       {{ form.bilder.help_text }} Lange Kassenbons bitte komplett und möglichst
       gerade fotografieren -- sie werden für die Analyse automatisch in
       Abschnitte zerlegt.
@@ -25,7 +25,7 @@
     <div class="mt-5">
       <label class="block text-sm mb-2" for="{{ form.kategorie.id_for_label }}">Kostenkategorie (optional)</label>
       {{ form.kategorie }}
-      <p class="text-xs mt-1" style="color:rgba(240,237,232,0.45);">{{ form.kategorie.help_text }}</p>
+      <p class="text-xs mt-1" style="color:var(--ink-2);">{{ form.kategorie.help_text }}</p>
       {% if form.kategorie.errors %}
       <div class="flash flash-error mt-2">{{ form.kategorie.errors|join:" " }}</div>
       {% endif %}
@@ -35,7 +35,7 @@
       <label class="check-label">
         {{ form.nur_preiserfassung }} Nicht für aktuelle Freizeit
       </label>
-      <p class="text-xs mt-1" style="color:rgba(240,237,232,0.45);">
+      <p class="text-xs mt-1" style="color:var(--ink-2);">
         {{ form.nur_preiserfassung.help_text }}
       </p>
     </div>
@@ -44,7 +44,7 @@
       <label class="check-label">
         {{ form.sofort_analysieren }} Direkt analysieren
       </label>
-      <p class="text-xs mt-1" style="color:rgba(240,237,232,0.45);">
+      <p class="text-xs mt-1" style="color:var(--ink-2);">
         {{ form.sofort_analysieren.help_text }}
       </p>
     </div>
@@ -64,8 +64,8 @@
   </form>
 </div>
 
-<div class="card px-5 py-4 max-w-xl mt-4 text-xs" style="color:rgba(240,237,232,0.5);">
-  <div class="section-mono mb-2">Tipps für gute Erkennung</div>
+<div class="card px-5 py-4 max-w-xl mt-4 text-xs" style="color:var(--ink-2);">
+  <div class="beschriftung mb-2">Tipps für gute Erkennung</div>
   Bon flach auf einen einfarbigen Untergrund legen, gutes Licht, keine
   Schatten über den Preisen. A4-Rechnungen im Hochformat fotografieren.
   Mehrere Belege können in einem Rutsch ausgewählt werden.

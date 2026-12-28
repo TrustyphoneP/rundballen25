@@ -2,37 +2,12 @@
 {% block title %}Betreueressen – {{ camp.name }}{% endblock %}
 {% block page_title %}Betreueressen{% endblock %}
 
-{% block extra_head %}
-<style>
-  .day-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:20px; }
-  .day-tab {
-    display:flex; flex-direction:column; align-items:flex-start; gap:2px;
-    font-family:'DM Mono',monospace; font-size:0.68rem; letter-spacing:0.05em;
-    padding:7px 14px; border-radius:8px; border:1px solid rgba(240,237,232,0.1);
-    color:rgba(240,237,232,0.55); text-decoration:none; transition:all 0.15s;
-    max-width:130px; overflow:hidden;
-  }
-  .day-tab:hover { background:rgba(255,255,255,0.05); color:rgba(240,237,232,0.9); }
-  .day-tab.active { background:rgba(232,164,68,0.15); border-color:rgba(232,164,68,0.28); color:#e8a444; }
-  .day-tab-date { white-space:nowrap; }
-  .day-tab-dish {
-    font-family:'Outfit',sans-serif; font-size:0.62rem; letter-spacing:0;
-    text-transform:none; color:rgba(240,237,232,0.4);
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;
-  }
-  .day-tab.active .day-tab-dish { color:rgba(232,164,68,0.75); }
-  .autocomplete-dropdown { position:absolute; z-index:100; background:#1e4c59; border:1px solid rgba(240,237,232,0.15); border-radius:8px; min-width:280px; max-height:200px; overflow-y:auto; box-shadow:0 4px 20px rgba(0,0,0,0.4); }
-  .autocomplete-item { padding:8px 14px; font-size:0.82rem; cursor:pointer; color:rgba(240,237,232,0.8); }
-  .autocomplete-item:hover { background:rgba(255,255,255,0.08); }
-</style>
-{% endblock %}
-
 {% block content %}
 <div class="max-w-2xl">
 
   {% if not days %}
-  <div class="card p-12 text-center" style="color:rgba(240,237,232,0.4);">
-    <div class="font-display text-xl mb-2">Keine Tage vorhanden</div>
+  <div class="card p-12 text-center" style="color:var(--ink-2);">
+    <div class="titel text-xl mb-2">Keine Tage vorhanden</div>
     <div class="text-sm">Freizeit-Zeitraum im Admin prüfen.</div>
   </div>
   {% else %}
@@ -52,13 +27,13 @@
 
   <!-- Hauptgericht aus dem Wochenplan (read-only) -->
   <div class="card px-5 py-4 mb-6">
-    <div class="section-mono mb-1">Hauptgericht aus Wochenplan ({{ current_day.date|date:"D, d.m." }})</div>
+    <div class="beschriftung mb-1">Hauptgericht aus Wochenplan ({{ current_day.date|date:"D, d.m." }})</div>
     {% if main_course %}
-    <div class="font-display text-2xl">{{ main_course.name }}</div>
+    <div class="titel text-2xl">{{ main_course.name }}</div>
     {% else %}
-    <div class="text-sm" style="color:rgba(240,237,232,0.35);">
+    <div class="text-sm" style="color:var(--ink-2);">
       Kein Hauptgericht im Wochenplan für diesen Tag hinterlegt.
-      <a href="{% url 'meals:week_plan' camp_pk=camp.pk %}" style="color:#e8a444;">Im Wochenplan setzen →</a>
+      <a class="textlink" href="{% url 'meals:week_plan' camp_pk=camp.pk %}">Im Wochenplan setzen →</a>
     </div>
     {% endif %}
   </div>
@@ -66,8 +41,8 @@
   <!-- Original-Zutaten des Bezugsrezepts (nur Anzeige) -->
   {% if main_course %}
   <div class="card overflow-hidden mb-6">
-    <div class="px-5 py-3 border-b" style="border-color:rgba(240,237,232,0.07);">
-      <div class="section-mono">Zutaten von "{{ main_course.name }}" (Basisportion, nicht skaliert)</div>
+    <div class="px-5 py-3 border-b" style="border-color:var(--linie);">
+      <div class="abschnitt">Zutaten von "{{ main_course.name }}" (Basisportion, nicht skaliert)</div>
     </div>
     {% if ref_ingredients %}
     <table>
@@ -83,19 +58,19 @@
         {% for item in ref_ingredients %}
         <tr>
           <td style="font-weight:500;">{{ item.ingredient.name }}</td>
-          <td class="font-mono" style="color:rgba(240,237,232,0.6);">{{ item.amount|floatformat:"-2" }}</td>
-          <td style="color:rgba(240,237,232,0.6);">{{ item.unit }}</td>
-          <td style="color:rgba(240,237,232,0.4); font-size:0.75rem;">{{ item.note }}</td>
+          <td class="ziffern" style="color:var(--ink-2);">{{ item.amount|floatformat:"-2" }}</td>
+          <td style="color:var(--ink-2);">{{ item.unit }}</td>
+          <td style="color:var(--ink-2); font-size:0.9375rem;">{{ item.note }}</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
     {% else %}
-    <div class="px-5 py-4 text-sm" style="color:rgba(240,237,232,0.35);">Keine Zutaten hinterlegt.</div>
+    <div class="px-5 py-4 text-sm" style="color:var(--ink-2);">Keine Zutaten hinterlegt.</div>
     {% endif %}
 
     {% if allergen_counts %}
-    <div class="px-5 py-3 border-t flex flex-wrap gap-2" style="border-color:rgba(240,237,232,0.07);">
+    <div class="px-5 py-3 border-t flex flex-wrap gap-2" style="border-color:var(--linie);">
       {% for ac in allergen_counts.values %}
       <span class="badge badge-warn">{{ ac.allergen.short_code }} · {{ ac.count }} Betreuer</span>
       {% endfor %}
@@ -108,20 +83,20 @@
   <form method="post" class="card p-5 mb-6" autocomplete="off">
     {% csrf_token %}
     <input type="hidden" name="action" value="add">
-    <div class="section-mono mb-4">Zusätzliche Zutat hinzufügen</div>
+    <div class="abschnitt mb-4">Zusätzliche Zutat hinzufügen</div>
     <div class="grid grid-cols-1 gap-4 mb-4">
       <div style="position:relative;">
-        <label class="section-mono block mb-1">Zutat</label>
+        <label class="beschriftung block mb-1">Zutat</label>
         <input type="text" id="ingredient-name" name="ingredient_name" placeholder="Zutat suchen..." class="ingredient-autocomplete">
         <input type="hidden" id="ingredient-id" name="ingredient_id">
       </div>
       <div class="grid grid-cols-3 gap-3">
         <div>
-          <label class="section-mono block mb-1">Menge</label>
+          <label class="beschriftung block mb-1">Menge</label>
           <input type="number" name="amount" placeholder="0" min="0" step="0.01">
         </div>
         <div>
-          <label class="section-mono block mb-1">Einheit</label>
+          <label class="beschriftung block mb-1">Einheit</label>
           <select name="unit">
             <option value="g">g</option>
             <option value="kg">kg</option>
@@ -134,19 +109,19 @@
           </select>
         </div>
         <div>
-          <label class="section-mono block mb-1">Hinweis</label>
+          <label class="beschriftung block mb-1">Hinweis</label>
           <input type="text" name="notes" placeholder="Optional">
         </div>
       </div>
     </div>
-    <button type="submit" class="btn btn-primary">+ Hinzufügen</button>
+    <button type="submit" class="btn btn-primary">Hinzufügen</button>
   </form>
 
   <!-- Liste der zusätzlichen Zutaten dieses Tages -->
   {% if items %}
   <div class="card overflow-hidden">
-    <div class="px-5 py-3 border-b" style="border-color:rgba(240,237,232,0.07);">
-      <div class="section-mono">{{ items.count }} Zutaten · kommen mit Lieferung von "{{ main_course.name|default:"diesem Tag" }}"</div>
+    <div class="px-5 py-3 border-b" style="border-color:var(--linie);">
+      <div class="abschnitt">{{ items.count }} Zutaten · kommen mit Lieferung von "{{ main_course.name|default:"diesem Tag" }}"</div>
     </div>
     <table>
       <thead>
@@ -162,15 +137,15 @@
         {% for item in items %}
         <tr>
           <td style="font-weight:500;">{{ item.ingredient.name }}</td>
-          <td class="font-mono" style="color:#e8a444;">{{ item.amount|floatformat:"-2" }}</td>
-          <td style="color:rgba(240,237,232,0.6);">{{ item.unit }}</td>
-          <td style="color:rgba(240,237,232,0.4); font-size:0.75rem;">{{ item.notes }}</td>
+          <td class="ziffern" style="color:var(--ink);">{{ item.amount|floatformat:"-2" }}</td>
+          <td style="color:var(--ink-2);">{{ item.unit }}</td>
+          <td style="color:var(--ink-2); font-size:0.9375rem;">{{ item.notes }}</td>
           <td>
             <form method="post" style="display:inline;">
               {% csrf_token %}
               <input type="hidden" name="action" value="delete">
               <input type="hidden" name="pk" value="{{ item.pk }}">
-              <button type="submit" style="background:none; border:none; cursor:pointer; color:rgba(224,123,84,0.5); font-size:0.75rem; padding:2px 6px;">✕</button>
+              <button type="submit" style="background:none; border:none; cursor:pointer; color:var(--warn); font-size:0.9375rem; padding:2px 6px;">✕</button>
             </form>
           </td>
         </tr>
@@ -179,7 +154,7 @@
     </table>
   </div>
   {% else %}
-  <div class="card p-8 text-center" style="color:rgba(240,237,232,0.3);">
+  <div class="card p-8 text-center" style="color:var(--ink-2);">
     Noch keine zusätzlichen Zutaten für diesen Tag erfasst.
   </div>
   {% endif %}
@@ -230,11 +205,11 @@ document.addEventListener("keydown", function(e) {
   if (e.key === "ArrowDown") {
     e.preventDefault();
     activeIndex = Math.min(activeIndex + 1, items.length - 1);
-    items.forEach((el, i) => el.style.background = i === activeIndex ? "rgba(255,255,255,0.12)" : "");
+    items.forEach((el, i) => el.style.background = i === activeIndex ? "var(--hover)" : "");
   } else if (e.key === "ArrowUp") {
     e.preventDefault();
     activeIndex = Math.max(activeIndex - 1, 0);
-    items.forEach((el, i) => el.style.background = i === activeIndex ? "rgba(255,255,255,0.12)" : "");
+    items.forEach((el, i) => el.style.background = i === activeIndex ? "var(--hover)" : "");
   } else if (e.key === "Tab" || e.key === "Enter") {
     const allItems = JSON.parse(dropdown.dataset.items);
     if (activeIndex >= 0) { e.preventDefault(); selectItem(allItems[activeIndex]); }

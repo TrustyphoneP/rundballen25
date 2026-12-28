@@ -4,62 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ poll.title }} – Abstimmung</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  {% include "base/_design.html" %}
   <style>
-    body { font-family:'Outfit',sans-serif; font-weight:300; background:#122f38; color:#f0ede8; }
     .recipe-card {
-      background:rgba(255,255,255,0.04);
-      border:2px solid rgba(240,237,232,0.09);
-      border-radius:14px;
-      padding:18px 20px;
+      background:var(--flaeche);
+      border:2px solid var(--linie);
+      border-radius:4px;
+      padding:15px 18px;
       cursor:pointer;
       transition:all 0.15s;
       user-select:none;
     }
-    .recipe-card:hover { border-color:rgba(232,164,68,0.4); background:rgba(255,255,255,0.07); }
+    .recipe-card:hover { border-color:var(--linie-stark); background:var(--hover); }
     .recipe-card.selected {
-      border-color:#e8a444;
-      background:rgba(232,164,68,0.12);
+      border-color:var(--nav);
+      background:var(--flaeche);
     }
     .recipe-card.selected .check-circle {
-      background:#e8a444;
-      border-color:#e8a444;
+      background:var(--nav);
+      border-color:var(--nav);
     }
     .recipe-card.selected .check-circle::after {
       content:'';
       display:block;
       width:10px; height:10px;
       border-radius:50%;
-      background:#122f38;
+      background:#fff;
       margin:auto;
     }
     .check-circle {
       width:22px; height:22px;
       border-radius:50%;
-      border:2px solid rgba(240,237,232,0.25);
+      border:2px solid var(--linie-stark);
       display:flex; align-items:center; justify-content:center;
       flex-shrink:0;
       transition:all 0.15s;
     }
-    .counter {
-      font-family:'DM Serif Display',serif;
+    .counter { font-weight:700;
       font-size:2.5rem;
       line-height:1;
     }
-    .counter.at-max { color:#e07b54; }
+    .counter.at-max { color:var(--warn); }
     .submit-btn {
-      background:#e8a444; color:#122f38;
-      border:none; border-radius:10px;
+      background:var(--aktion); color:var(--aktion-text);
+      border:none; border-radius:4px;
       padding:14px 32px;
       font-size:1rem; font-weight:600;
       cursor:pointer;
-      font-family:'Outfit',sans-serif;
       transition:background 0.15s;
       width:100%;
     }
-    .submit-btn:hover { background:#f2c27a; }
-    .submit-btn:disabled { background:rgba(232,164,68,0.3); cursor:not-allowed; }
+    .submit-btn:hover { background:var(--aktion-hell); }
+    .submit-btn:disabled { background:var(--tint); cursor:not-allowed; }
   </style>
 </head>
 <body class="min-h-screen">
@@ -67,7 +63,7 @@
 {% if messages %}
 <div class="max-w-2xl mx-auto pt-6 px-4">
   {% for msg in messages %}
-  <div style="background:rgba(224,123,84,0.1); border:1px solid rgba(224,123,84,0.3); border-radius:8px; padding:10px 16px; color:#e07b54; font-size:0.85rem; margin-bottom:12px;">
+  <div style="background:var(--warn-bg); border:1px solid var(--warn-linie); border-radius:4px; padding:10px 16px; color:var(--warn); font-size:1rem; margin-bottom:12px;">
     {{ msg }}
   </div>
   {% endfor %}
@@ -78,24 +74,24 @@
 
   <!-- Header -->
   <div class="text-center mb-8">
-    <div style="font-family:'DM Serif Display',serif; font-size:2rem; margin-bottom:8px;">
+    <div style=" font-weight:700; font-size:2rem; margin-bottom:8px;">
       {{ poll.title }}
     </div>
     {% if poll.description %}
-    <div style="color:rgba(240,237,232,0.55); font-size:0.9rem; line-height:1.6;">
+    <div style="color:var(--ink-2); font-size:1rem; line-height:1.6;">
       {{ poll.description }}
     </div>
     {% endif %}
-    <div style="margin-top:12px; font-size:0.8rem; color:rgba(240,237,232,0.4);">
-      Waehle zwischen {{ poll.min_votes }} und {{ poll.max_votes }} Gerichte aus
+    <div style="margin-top:12px; font-size:0.9375rem; color:var(--ink-2);">
+      Wähle zwischen {{ poll.min_votes }} und {{ poll.max_votes }} Gerichte aus
     </div>
   </div>
 
-  <!-- Zaehler -->
+  <!-- Zähler -->
   <div class="text-center mb-6">
     <div class="counter" id="counter">0</div>
-    <div style="font-size:0.75rem; color:rgba(240,237,232,0.4); margin-top:4px;">
-      von {{ poll.max_votes }} gewaehlt
+    <div style="font-size:0.9375rem; color:var(--ink-2); margin-top:4px;">
+      von {{ poll.max_votes }} gewählt
     </div>
   </div>
 
@@ -110,22 +106,20 @@
         <div class="flex items-center gap-4">
           <div class="check-circle" id="check-{{ recipe.pk }}">
             {% if recipe.pk in selected_ids %}
-            <div style="width:10px;height:10px;border-radius:50%;background:#122f38;margin:auto;"></div>
+            <div style="width:10px;height:10px;border-radius:50%;background:#fff;margin:auto;"></div>
             {% endif %}
           </div>
           <div class="flex-1">
-            <div class="font-medium" style="font-size:0.95rem;">{{ recipe.name }}</div>
+            <div class="font-medium" style="font-size:1rem;">{{ recipe.name }}</div>
             {% if recipe.description %}
-            <div style="font-size:0.78rem; color:rgba(240,237,232,0.5); margin-top:2px;">
+            <div style="font-size:0.9375rem; color:var(--ink-2); margin-top:2px;">
               {{ recipe.description|truncatechars:80 }}
             </div>
             {% endif %}
           </div>
           <div class="flex gap-1 flex-shrink-0">
             {% if recipe.is_vegan %}
-            <span style="font-size:0.6rem; padding:2px 7px; border-radius:999px; border:1px solid rgba(76,175,125,0.4); background:rgba(76,175,125,0.1); color:#4caf7d; font-family:'DM Mono',monospace;">
-              Vegan
-            </span>
+            <span class="badge badge-ok">Vegan</span>
             {% endif %}
           </div>
         </div>
@@ -141,7 +135,7 @@
     <button type="submit" class="submit-btn" id="submit-btn">
       Abstimmung abgeben
     </button>
-    <div class="text-center mt-3" style="font-size:0.72rem; color:rgba(240,237,232,0.3);">
+    <div class="text-center mt-3" style="font-size:0.875rem; color:var(--ink-2);">
       Du kannst nur einmal abstimmen.
     </div>
   </form>
@@ -162,7 +156,7 @@ function updateUI() {
   btn.disabled = count < minVotes;
   btn.textContent = count === 0
     ? "Ohne Auswahl abstimmen"
-    : `${count} Gericht${count !== 1 ? "e" : ""} auswaehlen`;
+    : `${count} Gericht${count !== 1 ? "e" : ""} auswählen`;
 }
 
 function toggleRecipe(id, max) {
@@ -179,7 +173,7 @@ function toggleRecipe(id, max) {
     if (selected.size >= max) return;
     selected.add(id);
     card.classList.add("selected");
-    check.innerHTML = '<div style="width:10px;height:10px;border-radius:50%;background:#122f38;margin:auto;"></div>';
+    check.innerHTML = '<div style="width:10px;height:10px;border-radius:50%;background:#fff;margin:auto;"></div>';
     input.checked   = true;
   }
   updateUI();

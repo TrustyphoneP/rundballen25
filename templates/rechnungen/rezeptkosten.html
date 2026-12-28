@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<div class="section-mono mb-4">
+<div class="beschriftung mb-4">
   Kosten je Rezept auf Basis der hinterlegten Zutatenpreise ·
   Zutaten ohne Preis werden ausgewiesen statt geschätzt
 </div>
@@ -25,13 +25,13 @@
       {% for e in ergebnisse %}
       <tr>
         <td>
-          <a href="{% url 'recipes:detail' pk=e.recipe.pk %}" class="hover:underline" style="color:#e8a444;">
+          <a href="{% url 'recipes:detail' pk=e.recipe.pk %}" class="textlink ">
             {{ e.recipe.name }}
           </a>
         </td>
         <td>{{ e.recipe.base_servings }}</td>
         <td>{{ e.summe|euro }}</td>
-        <td class="font-mono">{{ e.pro_person|euro }}</td>
+        <td class="ziffern">{{ e.pro_person|euro }}</td>
         <td>
           {% if e.zutaten == 0 %}
             <span class="badge badge-muted">keine Zutaten</span>
@@ -45,13 +45,13 @@
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="5" class="text-center" style="color:rgba(240,237,232,0.45);">Keine Rezepte vorhanden.</td></tr>
+      <tr><td colspan="5" class="text-center" style="color:var(--ink-2);">Keine Rezepte vorhanden.</td></tr>
       {% endfor %}
     </tbody>
   </table>
 </div>
 
-<div class="text-xs mt-3" style="color:rgba(240,237,232,0.45);">
+<div class="text-xs mt-3" style="color:var(--ink-2);">
   Fehlende Preise am schnellsten ergänzen: Belege hochladen und Grundpreise
   übernehmen, oder in der <a href="{% url 'rechnungen:preisliste' %}" class="underline">Preisliste</a>
   nach Zutaten ohne Preis filtern.

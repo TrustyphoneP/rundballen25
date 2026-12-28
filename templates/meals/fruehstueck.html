@@ -9,25 +9,25 @@
     {% csrf_token %}
 
     <!-- Summary cards -->
-    <div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="kennzahlen grid grid-cols-3 gap-4 mb-6">
       <div class="card px-5 py-4">
-        <div class="section-mono mb-1">Personen</div>
-        <div class="font-display text-3xl">{{ persons }}</div>
+        <div class="beschriftung mb-1">Personen</div>
+        <div class="titel text-3xl">{{ persons }}</div>
       </div>
       <div class="card px-5 py-4">
-        <div class="section-mono mb-1">Brote gesamt</div>
-        <div class="font-display text-3xl">{{ total_loaves }}</div>
+        <div class="beschriftung mb-1">Brote gesamt</div>
+        <div class="titel text-3xl">{{ total_loaves }}</div>
       </div>
       <div class="card px-5 py-4">
-        <div class="section-mono mb-1">Belag gesamt</div>
-        <div class="font-display text-3xl">{{ total_weight_kg }} kg</div>
+        <div class="beschriftung mb-1">Belag gesamt</div>
+        <div class="titel text-3xl">{{ total_weight_kg }} kg</div>
       </div>
     </div>
 
     <!-- Daily loaves -->
     <div class="card overflow-hidden mb-6">
-      <div class="px-5 py-3 border-b" style="border-color:rgba(240,237,232,0.07);">
-        <div class="section-mono">Brote pro Tag</div>
+      <div class="px-5 py-3 border-b" style="border-color:var(--linie);">
+        <div class="abschnitt">Brote pro Tag</div>
       </div>
       <table>
         <thead>
@@ -42,12 +42,12 @@
             <td>
               {{ row.date|date:"D, d.m." }}
             </td>
-            <td class="font-mono" style="color:#e8a444;">{{ row.loaves }}</td>
+            <td class="ziffern" style="color:var(--ink);">{{ row.loaves }}</td>
           </tr>
           {% endfor %}
-          <tr style="border-top:1px solid rgba(240,237,232,0.12);">
-            <td style="color:rgba(240,237,232,0.4); font-size:0.7rem; font-family:'DM Mono',monospace; letter-spacing:0.1em;">GESAMT</td>
-            <td class="font-mono" style="color:#e8a444; font-weight:500;">{{ total_loaves }}</td>
+          <tr class="summe">
+            <td>Gesamt</td>
+            <td class="ziffern" style="color:var(--ink); font-weight:500;">{{ total_loaves }}</td>
           </tr>
         </tbody>
       </table>
@@ -55,12 +55,12 @@
 
     <!-- Belagsmengen Frühstück -->
     <div class="card overflow-hidden mb-6">
-      <div class="px-5 py-3 border-b" style="border-color:rgba(240,237,232,0.07);">
-        <div class="section-mono">Belagsmengen Frühstück</div>
-        <div class="text-xs mt-1" style="color:rgba(240,237,232,0.4);">
-          Gesamt: {{ halbweck_total }} Halbweck —
-          Frühstück (60%): <span style="color:#e8a444;">{{ halbweck_fruehstueck }}</span> &nbsp;·&nbsp;
-          Mittagessen (40%): <span style="color:#e8a444;">{{ halbweck_mittag }}</span>
+      <div class="px-5 py-3 border-b" style="border-color:var(--linie);">
+        <div class="abschnitt">Belagsmengen Frühstück</div>
+        <div class="text-xs mt-1" style="color:var(--ink-2);">
+          Gesamt: {{ halbweck_total }} Halbweck,
+          Frühstück (60%): <span style="color:var(--ink);">{{ halbweck_fruehstueck }}</span> &nbsp;·&nbsp;
+          Mittagessen (40%): <span style="color:var(--ink);">{{ halbweck_mittag }}</span>
         </div>
       </div>
       <table>
@@ -79,7 +79,7 @@
             <td style="font-weight:500;">
               {{ t.name }}
               {% if t.extra_day_g %}
-              <div style="font-size:0.7rem; color:rgba(240,237,232,0.35); font-weight:400; margin-top:2px;">Tag nach Freizeit: {{ t.extra_day_g }} g</div>
+              <div style="font-size:0.875rem; color:var(--ink-2); font-weight:400; margin-top:2px;">Tag nach Freizeit: {{ t.extra_day_g }} g</div>
               {% endif %}
             </td>
             <td>
@@ -95,22 +95,22 @@
                      min="0.1" step="0.1" style="width:70px; padding:4px 8px !important;">
             </td>
             <td>
-              <span class="font-mono" style="color:#e8a444;">{{ t.weight_kg }} kg</span>
-              <span class="font-mono text-xs ml-1" style="color:rgba(240,237,232,0.3);">({{ t.weight_g }} g)</span>
+              <span class="ziffern" style="color:var(--ink);">{{ t.weight_kg }} kg</span>
+              <span class="ziffern text-xs ml-1" style="color:var(--ink-2);">({{ t.weight_g }} g)</span>
             </td>
           </tr>
           {% endfor %}
         </tbody>
         <!-- Nuss-Nougat mit Trennlinie -->
         <tbody>
-          <tr style="border-top:2px solid rgba(240,237,232,0.15);">
+          <tr style="border-top:2px solid var(--linie);">
             <td style="font-weight:500;">
               Nuss-Nougat-Creme
               {% if extra_day_notes.nn %}
-              <div style="font-size:0.7rem; color:rgba(240,237,232,0.35); font-weight:400; margin-top:2px;">Tag nach Freizeit: {{ extra_day_notes.nn }} g</div>
+              <div style="font-size:0.875rem; color:var(--ink-2); font-weight:400; margin-top:2px;">Tag nach Freizeit: {{ extra_day_notes.nn }} g</div>
               {% endif %}
             </td>
-            <td class="font-mono" style="color:rgba(240,237,232,0.35); font-style:italic;">{{ halbweck_fruehstueck }} <span style="font-size:0.7rem;">(auto)</span></td>
+            <td class="ziffern" style="color:var(--ink-2); font-style:italic;">{{ halbweck_fruehstueck }} <span style="font-size:0.875rem;">(auto)</span></td>
             <td colspan="2">
               <input type="number"
                      name="nn_g_per_halbweck"
@@ -118,14 +118,14 @@
                      min="0" step="0.5"
                      placeholder="z.B. 20"
                      style="width:70px; padding:4px 8px !important;">
-              <span style="color:rgba(240,237,232,0.5); font-size:0.78rem; margin-left:4px;">g/Halbweck</span>
+              <span style="color:var(--ink-2); font-size:0.9375rem; margin-left:4px;">g/Halbweck</span>
             </td>
             <td>
               {% if nn_topping.total_g %}
-              <span class="font-mono" style="color:#e8a444;">{{ nn_topping.total_kg }} kg</span>
-              <span class="font-mono text-xs ml-1" style="color:rgba(240,237,232,0.3);">({{ nn_topping.total_g }} g)</span>
+              <span class="ziffern" style="color:var(--ink);">{{ nn_topping.total_kg }} kg</span>
+              <span class="ziffern text-xs ml-1" style="color:var(--ink-2);">({{ nn_topping.total_g }} g)</span>
               {% else %}
-              <span style="color:rgba(240,237,232,0.3); font-size:0.75rem;">g/Halbweck eingeben</span>
+              <span style="color:var(--ink-2); font-size:0.9375rem;">g/Halbweck eingeben</span>
               {% endif %}
             </td>
           </tr>
@@ -135,8 +135,8 @@
 
     <!-- Belagsmengen Mittagessen -->
     <div class="card overflow-hidden mb-6">
-      <div class="px-5 py-3 border-b" style="border-color:rgba(240,237,232,0.07);">
-        <div class="section-mono">Belagsmengen Mittagessen</div>
+      <div class="px-5 py-3 border-b" style="border-color:var(--linie);">
+        <div class="abschnitt">Belagsmengen Mittagessen</div>
       </div>
       <table>
         <thead>
@@ -165,17 +165,17 @@
                      min="0.1" step="0.1" style="width:70px; padding:4px 8px !important;">
             </td>
             <td>
-              <span class="font-mono" style="color:#e8a444;">{{ t.weight_kg }} kg</span>
-              <span class="font-mono text-xs ml-1" style="color:rgba(240,237,232,0.3);">({{ t.weight_g }} g)</span>
+              <span class="ziffern" style="color:var(--ink);">{{ t.weight_kg }} kg</span>
+              <span class="ziffern text-xs ml-1" style="color:var(--ink-2);">({{ t.weight_g }} g)</span>
             </td>
           </tr>
           {% endfor %}
         </tbody>
         <tfoot>
-          <tr style="border-top:1px solid rgba(240,237,232,0.12);">
-            <td style="color:rgba(240,237,232,0.4); font-size:0.7rem; font-family:'DM Mono',monospace; letter-spacing:0.1em;">GESAMT</td>
+          <tr class="summe">
+            <td>Gesamt</td>
             <td></td><td></td><td></td>
-            <td class="font-mono" style="color:#e8a444; font-weight:500;">{{ total_weight_kg }} kg</td>
+            <td class="ziffern" style="color:var(--ink); font-weight:500;">{{ total_weight_kg }} kg</td>
           </tr>
         </tfoot>
       </table>
@@ -184,8 +184,8 @@
     <!-- Extras table -->
     {% if extras %}
     <div class="card overflow-hidden mb-6">
-      <div class="px-5 py-3 border-b" style="border-color:rgba(240,237,232,0.07);">
-        <div class="section-mono">Weitere Einkäufe</div>
+      <div class="px-5 py-3 border-b" style="border-color:var(--linie);">
+        <div class="abschnitt">Weitere Einkäufe</div>
       </div>
       <table>
         <thead>
@@ -199,10 +199,10 @@
         <tbody>
           {% for e in extras %}
           <tr>
-            <td style="font-weight:500; color:rgba(240,237,232,0.85);">{{ e.name }}</td>
-            <td class="font-mono" style="color:#e8a444;">{{ e.per_day }}</td>
-            <td class="font-mono" style="color:#e8a444; font-weight:500;">{{ e.total }}</td>
-            <td style="color:rgba(240,237,232,0.4); font-size:0.75rem;">{{ e.note }}</td>
+            <td style="font-weight:500; color:var(--ink);">{{ e.name }}</td>
+            <td class="ziffern" style="color:var(--ink);">{{ e.per_day }}</td>
+            <td class="ziffern" style="color:var(--ink); font-weight:500;">{{ e.total }}</td>
+            <td style="color:var(--ink-2); font-size:0.9375rem;">{{ e.note }}</td>
           </tr>
           {% endfor %}
         </tbody>
@@ -211,8 +211,8 @@
     {% endif %}
 
     <div class="card overflow-hidden mb-6">
-      <div class="px-5 py-3 border-b" style="border-color:rgba(240,237,232,0.07);">
-        <div class="section-mono">Obst (grobe Schätzung, optional)</div>
+      <div class="px-5 py-3 border-b" style="border-color:var(--linie);">
+        <div class="abschnitt">Obst (grobe Schätzung, optional)</div>
       </div>
       <table>
         <thead>
@@ -242,7 +242,7 @@
           {% endfor %}
         </tbody>
       </table>
-      <div class="text-xs px-5 py-3" style="color:rgba(240,237,232,0.4);">
+      <div class="text-xs px-5 py-3" style="color:var(--ink-2);">
         Beide Felder sind optional. Was hier eingetragen wird, wird wie der Aufschnitt
         proportional über alle Liefertage der Einkaufsliste verteilt.
       </div>
@@ -251,7 +251,7 @@
     <div class="flex items-center gap-3">
       <button type="submit" name="recalc" class="btn btn-ghost">Berechnen</button>
       <button type="submit" name="save" class="btn btn-primary">Speichern</button>
-      {% if saved_at %}<span style="font-size:0.7rem; color:rgba(240,237,232,0.3);">Gespeichert: {{ saved_at|date:"d.m.Y H:i" }}</span>{% endif %}
+      {% if saved_at %}<span style="font-size:0.875rem; color:var(--ink-2);">Gespeichert: {{ saved_at|date:"d.m.Y H:i" }}</span>{% endif %}
     </div>
   </form>
 

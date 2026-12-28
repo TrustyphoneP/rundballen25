@@ -3,101 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1e4c59">
+  <meta name="theme-color" content="#243B46">
   <title>{% block title %}rundballen24{% endblock %}</title>
   {% load static %}
   <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon-32x32.png' %}?v=2">
   <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}?v=2">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            p:    { DEFAULT:'#1e4c59', light:'#2a6275', dark:'#122f38', pale:'#3a7a8f' },
-            acc:  { DEFAULT:'#e8a444', dim:'rgba(232,164,68,0.15)', brd:'rgba(232,164,68,0.28)' },
-            ok:   '#4caf7d',
-            warn: '#e07b54',
-          },
-          fontFamily: {
-            display: ['"DM Serif Display"','serif'],
-            mono:    ['"DM Mono"','monospace'],
-            sans:    ['Outfit','sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  {% include "base/_design.html" %}
   <script src="https://unpkg.com/htmx.org@2.0.3" defer></script>
   <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
   <style>
-    body { font-weight: 300; }
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    .nav-link { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px;
-                font-size:0.8rem; color:rgba(240,237,232,0.5); transition:all 0.15s;
-                border:1px solid transparent; margin-bottom:1px; text-decoration:none; }
-    .nav-link:hover { background:rgba(255,255,255,0.05); color:rgba(240,237,232,0.9); }
-    .nav-link.active { background:rgba(232,164,68,0.15); border-color:rgba(232,164,68,0.28); color:#e8a444; }
-    .nav-dot { width:5px; height:5px; border-radius:50%; background:currentColor; opacity:0.5; flex-shrink:0; }
-    .nav-link.active .nav-dot { opacity:1; }
-    input, select, textarea {
-      background:rgba(255,255,255,0.05) !important;
-      border:1px solid rgba(240,237,232,0.1) !important;
-      border-radius:8px !important;
-      color:rgb(240,237,232) !important;
-      font-family:'Outfit',sans-serif !important;
-      padding:8px 12px !important;
-      outline:none !important;
-      width:100%;
-    }
-    input:focus, select:focus, textarea:focus { border-color:#3a7a8f !important; }
-    input::placeholder { color:rgba(240,237,232,0.35) !important; }
-    select option { background:#122f38; }
-    label.check-label { display:flex; align-items:center; gap:6px; cursor:pointer; font-size:0.8rem; }
-    input[type=checkbox] { width:auto !important; accent-color:#e8a444; }
-    .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 16px; border-radius:8px;
-           font-size:0.78rem; font-weight:500; cursor:pointer; border:1px solid transparent;
-           font-family:'Outfit',sans-serif; transition:all 0.15s; text-decoration:none; white-space:nowrap; }
-    .btn-primary { background:#e8a444; color:#122f38; }
-    .btn-primary:hover { background:#f2c27a; }
-    .btn-ghost { background:rgba(255,255,255,0.05); border-color:rgba(240,237,232,0.1); color:rgba(240,237,232,0.8); }
-    .btn-ghost:hover { background:rgba(255,255,255,0.09); }
-    .btn-danger { background:rgba(224,123,84,0.15); border-color:rgba(224,123,84,0.35); color:#e07b54; }
-    .btn-danger:hover { background:rgba(224,123,84,0.25); }
-    .badge { display:inline-flex; align-items:center; font-family:'DM Mono',monospace;
-             font-size:0.58rem; padding:2px 7px; border-radius:999px; border:1px solid; white-space:nowrap; }
-    .badge-warn { color:#e07b54; border-color:rgba(224,123,84,0.35); background:rgba(224,123,84,0.1); }
-    .badge-ok   { color:#4caf7d; border-color:rgba(76,175,125,0.35); background:rgba(76,175,125,0.1); }
-    .badge-blü  { color:#e8a444; border-color:rgba(232,164,68,0.3);  background:rgba(232,164,68,0.1); }
-    .badge-muted{ color:rgba(240,237,232,0.45); border-color:rgba(240,237,232,0.12); background:transparent; }
-    .card { background:rgba(255,255,255,0.04); border:1px solid rgba(240,237,232,0.09); border-radius:12px; }
-    .section-mono { font-family:'DM Mono',monospace; font-size:0.58rem; letter-spacing:0.18em;
-                    text-transform:uppercase; color:rgba(240,237,232,0.4); }
-    table { width:100%; border-collapse:collapse; }
-    th { font-family:'DM Mono',monospace; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase;
-         color:rgba(240,237,232,0.4); padding:10px 16px; text-align:left;
-         border-bottom:1px solid rgba(240,237,232,0.08); font-weight:400; }
-    td { padding:10px 16px; font-size:0.8rem; border-bottom:1px solid rgba(240,237,232,0.04); vertical-align:middle; }
-    tr:last-child td { border-bottom:none; }
-    tr:hover td { background:rgba(255,255,255,0.02); }
-    .flash { padding:10px 16px; border-radius:8px; font-size:0.8rem; margin-bottom:16px; border:1px solid; }
-    .flash-success { background:rgba(76,175,125,0.1); border-color:rgba(76,175,125,0.3); color:#4caf7d; }
-    .flash-warning { background:rgba(224,123,84,0.1); border-color:rgba(224,123,84,0.3); color:#e07b54; }
-    .flash-error   { background:rgba(224,123,84,0.15); border-color:rgba(224,123,84,0.4); color:#e07b54; }
+    .seitenleiste { background:var(--nav); color:#fff; }
+    .seitenleiste ::-webkit-scrollbar { width:6px; }
+    .seitenleiste ::-webkit-scrollbar-thumb { background:#4A636F; border-radius:3px; }
+    .seitenleiste nav { scrollbar-width:thin; scrollbar-color:#4A636F transparent; }
+    .seitenleiste :focus-visible { outline-color:#fff; outline-offset:-2px; }
+    .nav-gruppe { margin:20px 0 4px; padding:0 24px; font-size:.9375rem; font-weight:600; color:var(--nav-text-2); }
+    .nav-link { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:35px; margin-left:12px;
+                padding:3px 24px 3px 12px; border-radius:4px 0 0 4px; font-size:1.0625rem; line-height:1.3;
+                color:var(--nav-text); text-decoration:none; }
+    .nav-link:hover { background:var(--nav-hell); color:#fff; }
+    .nav-link.active { min-height:44px; margin-block:3px; background:var(--grund); color:#1F2F37; font-size:1.125rem; font-weight:700; }
+    .nav-link .nav-zeichen { display:none; color:var(--nav); }
+    .nav-link.active .nav-zeichen { display:block; }
+    .nav-anzahl { font-weight:700; color:#fff; }
+    .nav-link.active .nav-anzahl { color:inherit; margin-left:auto; }
+    /* Tabellen direkt im Inhalt laufen über die volle Breite der Arbeitsfläche */
+    main > .card.overflow-hidden:not([style*="max-width"]) { margin-inline:calc(-1 * var(--rand)); border-inline:0; overflow-x:auto; }
+    main > .card.overflow-hidden:not([style*="max-width"]) tr > :first-child { padding-left:var(--rand); }
+    main > .card.overflow-hidden:not([style*="max-width"]) tr > :last-child { padding-right:var(--rand); }
+    main > .card.overflow-hidden:not([style*="max-width"]) > .px-5 { padding-inline:var(--rand); }
+    main .card.overflow-hidden { overflow-x:auto; }
     /* Mobile sidebar overlay */
-    .sidebar-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:40; }
-    .sidebar-drawer  { position:fixed; top:0; left:0; height:100%; width:224px; z-index:50;
-                       transition:transform 0.25s ease; }
+    .sidebar-overlay { position:fixed; inset:0; background:rgba(31,42,47,.55); z-index:40; }
+    .sidebar-drawer  { position:fixed; top:0; left:0; height:100%; width:280px; z-index:50; transition:transform .25s ease; }
+    @media (min-width:1024px) { .sidebar-drawer { width:240px; } }
+    @media (min-width:1280px) { .sidebar-drawer { width:276px; } }
   </style>
   {% block extra_head %}{% endblock %}
 </head>
-<body class="h-full bg-p-dark text-white font-sans antialiased"
+<body class="h-full antialiased"
       x-data="{ sidebarOpen: false }"
       @keydown.escape.window="sidebarOpen = false">
 
@@ -117,153 +63,170 @@
   <div class="flex h-full overflow-hidden">
 
     <!-- SIDEBAR (desktop: always visible, mobile: drawer) -->
-    <aside class="sidebar-drawer lg:relative lg:translate-x-0 lg:flex lg:flex-col w-56 flex-shrink-0 border-r h-full overflow-hidden"
-           style="background:#1e4c59; border-color:rgba(240,237,232,0.09);"
+    <aside class="seitenleiste sidebar-drawer lg:relative lg:translate-x-0 lg:flex lg:flex-col flex-shrink-0 h-full overflow-hidden"
            :class="sidebarOpen ? 'flex flex-col translate-x-0' : '-translate-x-full lg:translate-x-0 lg:flex lg:flex-col'">
 
       <!-- Logo -->
-      <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:rgba(240,237,232,0.09);">
-        <a href="{% url 'camps:dashboard' %}" class="block">
-          <div class="font-display text-xl leading-none">
-            rundballen<span style="color:#e8a444">24</span>
-          </div>
-          <div class="section-mono mt-1">Freizeit-Planung</div>
+      <div class="flex items-center justify-between gap-2" style="padding:22px 24px 18px;">
+        <a href="{% url 'camps:dashboard' %}" class="flex items-center gap-3" style="color:var(--aktion);">
+          {% include "base/_marke.html" %}
+          <span class="titel" style="font-size:1.5rem; line-height:1; color:#fff;">rundballen24</span>
         </a>
         <!-- Close button (mobile only) -->
-        <button class="lg:hidden p-1 rounded" style="color:rgba(240,237,232,0.5);"
-                @click="sidebarOpen = false">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <button type="button" class="lg:hidden p-2 -mr-2" aria-label="Menü schließen" @click="sidebarOpen = false">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
       </div>
 
+      <!-- Aktive Freizeit -->
+      <a href="{% url 'camps:camp_list' %}" title="Freizeiten verwalten" class="block hover:bg-nav-hell"
+         style="padding:11px 24px; border-block:1px solid var(--nav-linie);">
+        <span class="block" style="font-size:.9375rem; color:var(--nav-text-2);">Aktive Freizeit</span>
+        <span class="block font-semibold truncate">{% if active_camp %}{{ active_camp.name }}{% else %}Freizeit wählen{% endif %}</span>
+      </a>
+
       <!-- Nav -->
-      <nav class="flex-1 px-3 py-3 overflow-y-auto">
-        <div class="section-mono px-2 mb-2 mt-1">Übersicht</div>
+      <nav class="flex-1 pb-4 overflow-y-auto" aria-label="Hauptnavigation">
+        <div class="nav-gruppe">Übersicht</div>
         <a href="{% url 'camps:dashboard' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
-          <div class="nav-dot"></div> Dashboard
+          <span>Dashboard</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
+        {% if active_camp %}
         <a href="{% url 'camps:skf_briefing_days' camp_pk=active_camp.pk %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'skf_briefing_days' or request.resolver_match.url_name == 'skf_briefing_day' %}active{% endif %}">
-          <div class="nav-dot"></div> SKF-Briefing
+          <span>SKF-Briefing</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
-        <a href="{% url 'admin:index' %}" @click="sidebarOpen = false" class="nav-link">
-          <div class="nav-dot"></div> Admin
-        </a>
+        {% endif %}
 
         {% if active_camp %}
-        <div class="section-mono px-2 mb-2 mt-4">Küche</div>
+        <div class="nav-gruppe">Küche</div>
         <a href="{% url 'recipes:list' %}" @click="sidebarOpen = false"
            class="nav-link {% if 'recipes' in request.resolver_match.app_name %}active{% endif %}">
-          <div class="nav-dot"></div> Rezepte
+          <span>Rezepte</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'meals:week_plan' camp_pk=active_camp.pk %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.app_name == 'meals' and request.resolver_match.url_name == 'week_plan' or request.resolver_match.app_name == 'meals' and request.resolver_match.url_name == 'index' %}active{% endif %}">
-          <div class="nav-dot"></div> Wochenplan
+          <span>Wochenplan</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'meals:allgemein_default' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'allgemein' or request.resolver_match.url_name == 'allgemein_default' %}active{% endif %}">
-          <div class="nav-dot"></div> Allgemein
+          <span>Allgemein</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'meals:bread_plan_default' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'bread_plan' or request.resolver_match.url_name == 'bread_plan_default' %}active{% endif %}">
-          <div class="nav-dot"></div> Brotplanung
+          <span>Brotplanung</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'meals:fruehstueck_default' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'fruehstueck' or request.resolver_match.url_name == 'fruehstueck_default' %}active{% endif %}">
-          <div class="nav-dot"></div> Frühstück / Mittagessen
+          <span>Frühstück / Mittagessen</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'meals:skf_alternativen' camp_pk=active_camp.pk %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'skf_alternativen' or request.resolver_match.url_name == 'skf_alternativen_day' or request.resolver_match.url_name == 'skf_alternativen_default' %}active{% endif %}">
-          <div class="nav-dot"></div> SKF-Alternativen
+          <span>SKF-Alternativen</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'meals:betreueressen' camp_pk=active_camp.pk %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'betreueressen' or request.resolver_match.url_name == 'betreueressen_day' or request.resolver_match.url_name == 'betreueressen_default' %}active{% endif %}">
-          <div class="nav-dot"></div> Betreueressen
+          <span>Betreueressen</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% if active_camp %}{% url 'shopping:plan_overview' camp_pk=active_camp.pk %}{% else %}{% url 'shopping:create_from_plan' %}{% endif %}" @click="sidebarOpen = false"
            class="nav-link {% if 'shopping' in request.resolver_match.app_name %}active{% endif %}">
-          <div class="nav-dot"></div> Einkaufsliste
+          <span>Einkaufsliste</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
 
-        <div class="section-mono px-2 mb-2 mt-4">Teiliverwaltung</div>
+        <div class="nav-gruppe">Teiliverwaltung</div>
         <a href="{% url 'camps:participant_list' camp_pk=active_camp.pk %}" @click="sidebarOpen = false"
            class="nav-link {% if 'participant' in request.resolver_match.url_name %}active{% endif %}">
-          <div class="nav-dot"></div> Teilis
+          <span>Teilis</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'camps:allergen_overview' camp_pk=active_camp.pk %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'allergen_overview' %}active{% endif %}">
-          <div class="nav-dot"></div> Unverträglichkeiten
+          <span>Unverträglichkeiten</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'camps:skf_list' camp_pk=active_camp.pk %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'skf_list' %}active{% endif %}">
-          <div class="nav-dot"></div> SKF-Teilis
+          <span>SKF-Teilis</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
           {% if stats.mit_intol %}
-          <span class="ml-auto" style="background:#e07b54;color:#fff;font-family:'DM Mono',monospace;font-size:0.55rem;padding:1px 5px;border-radius:999px;">
-            {{ stats.mit_intol }}
-          </span>
+          <span class="nav-anzahl">{{ stats.mit_intol }}</span>
           {% endif %}
         </a>
 
-        <div class="section-mono px-2 mb-2 mt-4">Weiteres</div>
+        <div class="nav-gruppe">Weiteres</div>
         <a href="{% url 'feedback:admin_overview' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.app_name == 'feedback' %}active{% endif %}">
-          <div class="nav-dot"></div> Feedback
+          <span>Feedback</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'voting:index' %}" @click="sidebarOpen = false"
            class="nav-link {% if 'voting' in request.resolver_match.app_name %}active{% endif %}">
-          <div class="nav-dot"></div> Abstimmung
+          <span>Abstimmung</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
 
-        <div class="section-mono px-2 mb-2 mt-4">Rechnungsführung</div>
+        <div class="nav-gruppe">Rechnungsführung</div>
         <a href="{% url 'rechnungen:index' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.app_name == 'rechnungen' and request.resolver_match.url_name == 'index' or request.resolver_match.app_name == 'rechnungen' and request.resolver_match.url_name == 'detail' %}active{% endif %}">
-          <div class="nav-dot"></div> Belege
+          <span>Belege</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'rechnungen:upload' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.app_name == 'rechnungen' and request.resolver_match.url_name == 'upload' %}active{% endif %}">
-          <div class="nav-dot"></div> Beleg hochladen
+          <span>Beleg hochladen</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'rechnungen:kategorien' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'kategorien' %}active{% endif %}">
-          <div class="nav-dot"></div> Kategoriekosten
+          <span>Kategoriekosten</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'rechnungen:preisliste' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'preisliste' or request.resolver_match.url_name == 'zutat' %}active{% endif %}">
-          <div class="nav-dot"></div> Preisliste
+          <span>Preisliste</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'rechnungen:rezeptkosten' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'rezeptkosten' %}active{% endif %}">
-          <div class="nav-dot"></div> Rezeptkosten
+          <span>Rezeptkosten</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'rechnungen:freizeitkosten' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'freizeitkosten' %}active{% endif %}">
-          <div class="nav-dot"></div> Freizeitkosten
+          <span>Freizeitkosten</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         <a href="{% url 'rechnungen:preistreiber' %}" @click="sidebarOpen = false"
            class="nav-link {% if request.resolver_match.url_name == 'preistreiber' %}active{% endif %}">
-          <div class="nav-dot"></div> Preistreiber
+          <span>Preistreiber</span>
+          <span class="nav-zeichen">{% include "base/_marke.html" with groesse=18 strich="3" %}</span>
         </a>
         {% endif %}
       </nav>
 
       <!-- User -->
-      <div class="px-4 py-3 border-t flex items-center gap-3" style="border-color:rgba(240,237,232,0.09);">
-        <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-mono flex-shrink-0"
-             style="background:#2a6275; color:#e8a444;">
-          {{ request.user.get_initials|default:request.user.username|slice:":2"|upper }}
+      <div class="flex items-center gap-4" style="padding:13px 24px; border-top:1px solid var(--nav-linie); font-size:.9375rem;">
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold truncate">{{ request.user.get_full_name|default:request.user.username }}</div>
+          <div class="truncate" style="color:var(--nav-text-2);">{{ request.user.get_role_display|default:"Benutzer" }}</div>
         </div>
-        <div class="min-w-0">
-          <div class="text-sm font-medium truncate">{{ request.user.get_full_name|default:request.user.username }}</div>
-          <div class="text-xs truncate" style="color:rgba(240,237,232,0.4);">
-            {{ request.user.get_role_display|default:"Benutzer" }}
-          </div>
-        </div>
-        <form method="post" action="{% url 'accounts:logout' %}" class="ml-auto">
+        <a href="{% url 'admin:index' %}" class="hover:underline" style="color:var(--nav-text);">Admin</a>
+        <form method="post" action="{% url 'accounts:logout' %}">
           {% csrf_token %}
-          <button type="submit" class="text-xs" style="color:rgba(240,237,232,0.3); background:none; border:none; cursor:pointer; padding:0;">Abmelden</button>
+          <button type="submit" class="hover:underline" style="color:var(--nav-text);">Abmelden</button>
         </form>
       </div>
     </aside>
@@ -272,28 +235,21 @@
     <div class="flex-1 flex flex-col overflow-hidden min-w-0">
 
       <!-- Topbar -->
-      <header class="flex items-center gap-3 px-4 lg:px-6 border-b flex-shrink-0"
-              style="height:52px; border-color:rgba(240,237,232,0.09); background:rgba(18,47,56,0.6); backdrop-filter:blur(8px);">
+      <header class="flex flex-wrap items-center gap-x-4 gap-y-3 flex-shrink-0" style="padding:22px var(--rand) 18px;">
         <!-- Hamburger (mobile only) -->
-        <button class="lg:hidden p-1 rounded flex-shrink-0" style="color:rgba(240,237,232,0.6);"
-                @click="sidebarOpen = true">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <button type="button" class="lg:hidden p-2 -ml-2 flex-shrink-0" aria-label="Menü öffnen" @click="sidebarOpen = true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
-        <h1 class="font-display text-lg flex-1 truncate">{% block page_title %}{% endblock %}</h1>
-        {% if active_camp %}
-        <a href="{% url 'camps:camp_list' %}" class="badge badge-muted hidden sm:inline-flex" style="text-decoration:none;" title="Freizeiten verwalten">{{ active_camp.name }}</a>
-        {% else %}
-        <a href="{% url 'camps:camp_list' %}" class="badge badge-muted hidden sm:inline-flex" style="text-decoration:none;">Freizeit wählen</a>
-        {% endif %}
-        <div class="flex items-center gap-2 flex-shrink-0">
+        <h1 class="titel text-2xl lg:text-[2rem] flex-1 min-w-[55%] sm:min-w-0">{% block page_title %}{% endblock %}</h1>
+        <div class="flex flex-wrap items-center gap-2">
           {% block topbar_actions %}{% endblock %}
         </div>
       </header>
 
       <!-- Content -->
-      <main class="flex-1 overflow-y-auto p-4 lg:p-6">
+      <main class="flex-1 overflow-y-auto" style="padding:10px var(--rand) 40px;">
         {% if messages %}
           {% for msg in messages %}
           <div class="flash flash-{{ msg.tags }}">{{ msg }}</div>
@@ -305,5 +261,15 @@
 
   </div>
 
+  <script>
+    // Aktiven Menüpunkt sichtbar halten, wenn die Navigation länger als der Bildschirm ist
+    (function () {
+      const nav = document.querySelector('.seitenleiste nav');
+      const aktiv = nav && nav.querySelector('.nav-link.active');
+      if (aktiv && aktiv.offsetTop + aktiv.offsetHeight > nav.offsetTop + nav.clientHeight) {
+        nav.scrollTop = aktiv.offsetTop - nav.offsetTop - nav.clientHeight / 2;
+      }
+    })();
+  </script>
 </body>
 </html>

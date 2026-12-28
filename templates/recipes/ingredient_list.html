@@ -3,7 +3,7 @@
 {% block page_title %}Zutaten-Stammdaten{% endblock %}
 
 {% block topbar_actions %}
-  <a href="{% url 'recipes:ingredient_create' %}" class="btn btn-primary">+ Neue Zutat</a>
+  <a href="{% url 'recipes:ingredient_create' %}" class="btn btn-primary">Neue Zutat</a>
   <a href="{% url 'recipes:list' %}" class="btn btn-ghost">Zu den Rezepten</a>
 {% endblock %}
 
@@ -33,32 +33,32 @@
           {% for a in ing.allergens.all %}
             <span class="badge badge-warn">{{ a.short_code }}</span>
           {% empty %}
-            <span style="color:rgba(240,237,232,0.3);font-size:0.75rem;">–</span>
+            <span style="color:var(--ink-2);font-size:0.9375rem;">–</span>
           {% endfor %}
         </td>
         <td>
           {% if ing.is_vegan %}<span class="badge badge-ok">Ja</span>
-          {% else %}<span style="color:rgba(240,237,232,0.3);font-size:0.75rem;">Nein</span>{% endif %}
+          {% else %}<span style="color:var(--ink-2);font-size:0.9375rem;">Nein</span>{% endif %}
         </td>
         <td>
           {% if ing.has_price %}
-          <span class="font-mono" style="color:#e8a444;">{{ ing.price|floatformat:2 }} € / {{ ing.price_unit }}</span>
+          <span class="ziffern" style="color:var(--ink);">{{ ing.price|floatformat:2 }} € / {{ ing.price_unit }}</span>
           {% else %}
-          <span style="color:rgba(240,237,232,0.25);font-size:0.75rem;">kein Preis</span>
+          <span style="color:var(--ink-2);font-size:0.9375rem;">kein Preis</span>
           {% endif %}
         </td>
         <td class="text-right">
           <a href="{% url 'recipes:ingredient_edit' pk=ing.pk %}" class="btn btn-ghost"
-             style="padding:3px 10px;font-size:0.72rem;">Bearbeiten</a>
+             style="padding:3px 10px;font-size:0.875rem;">Bearbeiten</a>
         </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
   {% else %}
-  <div class="p-12 text-center" style="color:rgba(240,237,232,0.35);">
+  <div class="p-12 text-center" style="color:var(--ink-2);">
     Keine Zutaten gefunden.
-    <a href="{% url 'recipes:ingredient_create' %}" style="color:#e8a444;">Erste Zutat anlegen</a>
+    <a class="textlink" href="{% url 'recipes:ingredient_create' %}">Erste Zutat anlegen</a>
   </div>
   {% endif %}
 </div>

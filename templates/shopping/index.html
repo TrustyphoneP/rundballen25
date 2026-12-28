@@ -23,21 +23,21 @@
       {% for sl in lists %}
       <tr>
         <td class="font-medium">{{ sl.camp.name }}</td>
-        <td class="font-mono text-xs" style="color:rgba(240,237,232,0.5);">
+        <td class="ziffern text-xs" style="color:var(--ink-2);">
           {{ sl.from_date|date:"d.m.Y" }} – {{ sl.to_date|date:"d.m.Y" }}
         </td>
         <td>
-          <span class="badge badge-blue">{{ sl.items.count }} Positionen</span>
+          <span class="badge badge-info">{{ sl.items.count }} Positionen</span>
         </td>
-        <td class="font-mono text-xs" style="color:rgba(240,237,232,0.4);">
+        <td class="ziffern text-xs" style="color:var(--ink-2);">
           {{ sl.generated_at|date:"d.m.Y H:i" }}
         </td>
-        <td style="color:rgba(240,237,232,0.5); font-size:0.78rem;">
+        <td style="color:var(--ink-2); font-size:0.9375rem;">
           {{ sl.generated_by.get_full_name|default:sl.generated_by.username|default:"–" }}
         </td>
         <td class="text-right">
           <a href="{% url 'shopping:detail' pk=sl.pk %}" class="btn btn-ghost"
-             style="padding:4px 12px; font-size:0.72rem;">Öffnen</a>
+             style="padding:4px 12px; font-size:0.875rem;">Öffnen</a>
         </td>
       </tr>
       {% endfor %}
@@ -45,8 +45,8 @@
   </table>
 </div>
 {% else %}
-<div class="card p-14 text-center" style="color:rgba(240,237,232,0.35);">
-  <div class="font-display text-2xl mb-3">Noch keine Einkaufslisten</div>
+<div class="card p-14 text-center" style="color:var(--ink-2);">
+  <div class="titel text-2xl mb-3">Noch keine Einkaufslisten</div>
   <div class="flex gap-3 justify-center mt-4">
     <a href="{% url 'shopping:create_from_plan' %}" class="btn btn-primary">Aus Wochenplan</a>
     <a href="{% url 'shopping:create_from_recipes' %}" class="btn btn-ghost">Aus Rezepten</a>

@@ -13,12 +13,12 @@
 {% block content %}
 
 {% if not camp %}
-<div class="card px-5 py-6 text-sm" style="color:rgba(240,237,232,0.6);">
+<div class="card px-5 py-6 text-sm" style="color:var(--ink-2);">
   Keine aktive Freizeit vorhanden. Belege werden immer der aktiven Freizeit zugeordnet.
 </div>
 {% else %}
 
-<div class="section-mono mb-5">
+<div class="beschriftung mb-5">
   {{ camp.name }} · {{ belege|length }} Beleg{{ belege|length|pluralize:"e" }}
   {% if ist_summe %} · Ist-Ausgaben: {{ ist_summe|euro }}{% endif %}
 </div>
@@ -49,25 +49,25 @@
       {% for beleg in belege %}
       <tr>
         <td>
-          <a href="{% url 'rechnungen:detail' pk=beleg.pk %}" class="hover:underline" style="color:#e8a444;">
+          <a href="{% url 'rechnungen:detail' pk=beleg.pk %}" class="textlink ">
             {{ beleg.haendler|default:"(noch nicht analysiert)" }}
           </a>
           {% if beleg.nur_preiserfassung %}<span class="badge badge-muted ml-1" title="Zählt nicht zu den Ist-Kosten">Preiserfassung</span>{% endif %}
-          {% if beleg.notiz %}<div class="text-xs" style="color:rgba(240,237,232,0.4);">{{ beleg.notiz }}</div>{% endif %}
+          {% if beleg.notiz %}<div class="text-xs" style="color:var(--ink-2);">{{ beleg.notiz }}</div>{% endif %}
         </td>
         <td>
-          {% if beleg.kategorie %}{{ beleg.kategorie.name }}{% else %}<span style="color:rgba(240,237,232,0.35);">–</span>{% endif %}
+          {% if beleg.kategorie %}{{ beleg.kategorie.name }}{% else %}<span style="color:var(--ink-2);">–</span>{% endif %}
         </td>
         <td>{{ beleg.kaufdatum|date:"d.m.Y"|default:"–" }}</td>
         <td>{{ beleg.gesamtbetrag|euro }}</td>
         <td>{{ beleg.anzahl_positionen }}</td>
         <td>
           {% if beleg.status == "analysiert" %}<span class="badge badge-ok">Analysiert</span>
-          {% elif beleg.status == "geprueft" %}<span class="badge badge-blü">Geprüft</span>
+          {% elif beleg.status == "geprueft" %}<span class="badge badge-info">Geprüft</span>
           {% elif beleg.status == "fehler" %}<span class="badge badge-warn">Fehler</span>
           {% else %}<span class="badge badge-muted">Neu</span>{% endif %}
         </td>
-        <td class="text-xs" style="color:rgba(240,237,232,0.45);">
+        <td class="text-xs" style="color:var(--ink-2);">
           {{ beleg.hochgeladen_am|date:"d.m.Y H:i" }}
           {% if beleg.hochgeladen_von %}· {{ beleg.hochgeladen_von.get_full_name|default:beleg.hochgeladen_von.username }}{% endif %}
         </td>
@@ -81,8 +81,8 @@
 </div>
 {% else %}
 <div class="card px-5 py-10 text-center">
-  <div class="font-display text-lg mb-2">Noch keine Belege</div>
-  <p class="text-sm mb-4" style="color:rgba(240,237,232,0.5);">
+  <div class="titel text-lg mb-2">Noch keine Belege</div>
+  <p class="text-sm mb-4" style="color:var(--ink-2);">
     Fotografiere Kassenbons oder A4-Rechnungen mit dem Handy und lade sie hier hoch.
     Artikel, Mengen und Grundpreise werden bei der Analyse automatisch erkannt.
   </p>

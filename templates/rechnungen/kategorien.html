@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<div class="section-mono mb-5">
+<div class="beschriftung mb-5">
   {% if camp %}{{ camp.name }} · {% endif %}Tatsächliche Ausgaben aus Belegen,
   darunter die Vorkalkulation aus Einkaufsliste und Zutatenpreisen
 </div>
@@ -24,14 +24,14 @@
 </div>
 {% endif %}
 
-<div class="grid gap-6" style="grid-template-columns: minmax(340px, 1fr) minmax(280px, 380px);">
+<div class="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
 
   <div>
     <!-- 1. Ist-Kosten aus Belegen (führend) -->
     <div class="card overflow-hidden">
-      <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.08);">
-        <div class="font-display text-lg">Ist-Kosten nach Kategorie</div>
-        <div class="text-xs mt-1" style="color:rgba(240,237,232,0.45);">
+      <div class="px-5 py-4 border-b" style="border-color:var(--linie);">
+        <div class="titel text-lg">Ist-Kosten nach Kategorie</div>
+        <div class="text-xs mt-1" style="color:var(--ink-2);">
           Summe der Beleg-Gesamtbeträge -- die tatsächlichen Ausgaben der Freizeit.
           Die Kategorie wird beim Beleg-Upload optional gesetzt und kann am
           Beleg jederzeit geändert werden.
@@ -51,7 +51,7 @@
           <tr>
             <td>{{ e.kategorie.name }}</td>
             <td>{{ e.anzahl }}</td>
-            <td class="text-right font-mono">{{ e.summe|euro }}</td>
+            <td class="text-right ziffern">{{ e.summe|euro }}</td>
             <td class="text-right">
               {% if e.loeschbar %}
               <form method="post" action="{% url 'rechnungen:kategorie_loeschen' pk=e.kategorie.pk %}"
@@ -65,18 +65,18 @@
           {% endfor %}
           {% if ohne_anzahl %}
           <tr>
-            <td style="color:rgba(240,237,232,0.5);">Ohne Kategorie</td>
+            <td style="color:var(--ink-2);">Ohne Kategorie</td>
             <td>{{ ohne_anzahl }}</td>
-            <td class="text-right font-mono">{{ ohne_summe|euro }}</td>
+            <td class="text-right ziffern">{{ ohne_summe|euro }}</td>
             <td></td>
           </tr>
           {% endif %}
         </tbody>
         <tfoot>
-          <tr style="border-top:1px solid rgba(240,237,232,0.15);">
-            <td class="font-display">Ist gesamt</td>
+          <tr class="summe">
+            <td class="titel">Ist gesamt</td>
             <td></td>
-            <td class="text-right font-mono font-display">{{ ist_gesamt|euro }}</td>
+            <td class="text-right ziffern titel">{{ ist_gesamt|euro }}</td>
             <td></td>
           </tr>
         </tfoot>
@@ -85,9 +85,9 @@
 
     <!-- 2. Vorkalkulation aus der Einkaufsliste (Übersicht) -->
     <div class="card overflow-hidden mt-6">
-      <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.08);">
-        <div class="font-display text-lg">Vorkalkulation nach Einkaufsliste</div>
-        <div class="text-xs mt-1" style="color:rgba(240,237,232,0.45);">
+      <div class="px-5 py-4 border-b" style="border-color:var(--linie);">
+        <div class="titel text-lg">Vorkalkulation nach Einkaufsliste</div>
+        <div class="text-xs mt-1" style="color:var(--ink-2);">
           Zutatenpreis mal Menge, gruppiert nach der Kategorie der
           Einkaufsliste -- reine Planungsübersicht, unabhängig von den
           Belegen oben.
@@ -104,10 +104,10 @@
           {% for quelle, betrag in plan_quellen %}
           <tr>
             <td>{{ quelle }}</td>
-            <td class="text-right font-mono">{{ betrag|euro }}</td>
+            <td class="text-right ziffern">{{ betrag|euro }}</td>
           </tr>
           {% empty %}
-          <tr><td colspan="2" class="text-center" style="color:rgba(240,237,232,0.45);">
+          <tr><td colspan="2" class="text-center" style="color:var(--ink-2);">
             Noch keine bepreisbaren Positionen -- Wochenplan füllen und
             Zutatenpreise hinterlegen.
           </td></tr>
@@ -115,15 +115,15 @@
         </tbody>
         {% if plan_quellen %}
         <tfoot>
-          <tr style="border-top:1px solid rgba(240,237,232,0.15);">
-            <td class="font-display">Plan gesamt</td>
-            <td class="text-right font-mono font-display">{{ plan_summe|euro }}</td>
+          <tr class="summe">
+            <td class="titel">Plan gesamt</td>
+            <td class="text-right ziffern titel">{{ plan_summe|euro }}</td>
           </tr>
         </tfoot>
         {% endif %}
       </table>
       {% if plan_ohne_preis %}
-      <div class="px-5 py-3 text-xs border-t" style="border-color:rgba(240,237,232,0.08); color:rgba(240,237,232,0.45);">
+      <div class="px-5 py-3 text-xs border-t" style="border-color:var(--linie); color:var(--ink-2);">
         {{ plan_ohne_preis|length }} Zutat(en) ohne Preis fehlen in der
         Vorkalkulation: {{ plan_ohne_preis|join:", " }}
       </div>
@@ -134,7 +134,7 @@
   <!-- Neue Kategorie anlegen -->
   <div>
     <div class="card px-5 py-5">
-      <div class="font-display text-lg mb-3">Neuen Kostenpunkt anlegen</div>
+      <div class="titel text-lg mb-3">Neuen Kostenpunkt anlegen</div>
       <form method="post">
         {% csrf_token %}
         {{ form.name }}
@@ -143,7 +143,7 @@
         {% endif %}
         <button type="submit" class="btn btn-primary mt-3">Anlegen</button>
       </form>
-      <p class="text-xs mt-4" style="color:rgba(240,237,232,0.45);">
+      <p class="text-xs mt-4" style="color:var(--ink-2);">
         Kostenpunkte gliedern die Ist-Kosten der Belege. Sie stehen sofort
         beim Beleg-Upload und in der Kategorie-Auswahl am Beleg zur
         Verfügung. Löschen ist nur möglich, solange keine Belege zugeordnet

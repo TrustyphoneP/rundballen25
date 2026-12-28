@@ -8,11 +8,11 @@
 
 {% block content %}
 <div class="max-w-xl">
-  <div class="card p-5 mb-5" style="border-color:rgba(232,164,68,0.2); background:rgba(232,164,68,0.05);">
-    <div class="section-mono mb-1">Funktionsweise</div>
-    <div class="text-sm" style="color:rgba(240,237,232,0.6); line-height:1.6;">
-      Rezepte direkt auswaehlen und Personenzahl angeben — kein Wochenplan nötig.
-      Alle Zutaten werden zusammengezaehlt und auf die angegebene Personenzahl skaliert.
+  <div class="card p-5 mb-5" style="border-color:var(--linie-stark); background:var(--tint);">
+    <div class="beschriftung mb-1">Funktionsweise</div>
+    <div class="text-sm" style="color:var(--ink-2); line-height:1.6;">
+      Rezepte direkt auswählen und Personenzahl angeben, kein Wochenplan nötig.
+      Alle Zutaten werden zusammengezählt und auf die angegebene Personenzahl skaliert.
     </div>
   </div>
 
@@ -21,33 +21,33 @@
     <div class="card p-6 mb-5">
       <div class="grid grid-cols-2 gap-4 mb-5">
         <div>
-          <label class="section-mono block mb-1">Freizeit</label>
+          <label class="beschriftung block mb-1">Freizeit</label>
           {{ form.camp }}
         </div>
         <div>
-          <label class="section-mono block mb-1">Personenzahl</label>
+          <label class="beschriftung block mb-1">Personenzahl</label>
           {{ form.persons }}
           {% if form.persons.errors %}
-            <div class="text-xs mt-1" style="color:#e07b54;">{{ form.persons.errors.0 }}</div>
+            <div class="text-xs mt-1" style="color:var(--warn);">{{ form.persons.errors.0 }}</div>
           {% endif %}
         </div>
       </div>
 
       <div class="mb-5">
-        <label class="section-mono block mb-3">Rezepte auswaehlen</label>
+        <label class="beschriftung block mb-3">Rezepte auswählen</label>
         {% if form.recipes.errors %}
-          <div class="text-xs mb-2" style="color:#e07b54;">{{ form.recipes.errors.0 }}</div>
+          <div class="text-xs mb-2" style="color:var(--warn);">{{ form.recipes.errors.0 }}</div>
         {% endif %}
         <div class="space-y-1" style="max-height:320px; overflow-y:auto;">
           {% for checkbox in form.recipes %}
-          <label class="flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer transition-colors"
-                 style="border:1px solid rgba(240,237,232,0.07);"
-                 onmouseover="this.style.background='rgba(255,255,255,0.04)'"
+          <label class="flex items-center gap-3 px-3 py-2 rounded cursor-pointer transition-colors"
+                 style="border:1px solid var(--linie);"
+                 onmouseover="this.style.background='var(--hover)'"
                  onmouseout="this.style.background=''">
             <input type="checkbox" name="{{ checkbox.data.name }}"
-                   value="{{ checkbox.data.valü }}"
+                   value="{{ checkbox.data.value }}"
                    {% if checkbox.data.selected %}checked{% endif %}
-                   style="width:auto; accent-color:#e8a444;">
+                   style="width:auto; accent-color:var(--nav);">
             <span class="text-sm font-medium">{{ checkbox.choice_label }}</span>
           </label>
           {% endfor %}
@@ -55,7 +55,7 @@
       </div>
 
       <div>
-        <label class="section-mono block mb-1">Notizen (optional)</label>
+        <label class="beschriftung block mb-1">Notizen (optional)</label>
         {{ form.notes }}
       </div>
     </div>

@@ -16,7 +16,7 @@
 
 {% block content %}
 
-<div class="section-mono mb-5">{{ camp.name }} · {{ camp.start_date|date:"d.m.Y" }} – {{ camp.end_date|date:"d.m.Y" }} · {{ camp.participants.count }} Personen</div>
+<div class="beschriftung mb-5">{{ camp.name }} · {{ camp.start_date|date:"d.m.Y" }} – {{ camp.end_date|date:"d.m.Y" }} · {{ camp.participants.count }} Personen</div>
 
 {% if paired_with_groups %}
 <div class="grid gap-6" style="grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));">
@@ -24,15 +24,15 @@
   <div class="card overflow-hidden">
 
     <!-- Header -->
-    <div class="px-5 py-4 border-b" style="border-color:rgba(240,237,232,0.08);">
+    <div class="px-5 py-4 border-b" style="border-color:var(--linie);">
       <div class="flex items-start justify-between">
         <div>
-          <div class="font-display text-lg">{{ sd.label }}</div>
-          <div class="section-mono mt-1">{{ sd.date|date:"l, d. F Y" }}</div>
+          <div class="titel text-lg">{{ sd.label }}</div>
+          <div class="beschriftung mt-1">{{ sd.date|date:"l, d. F Y" }}</div>
         </div>
         <span class="badge badge-muted">{{ sl.items.count }} Pos.</span>
       </div>
-      <div class="text-xs mt-2" style="color:rgba(240,237,232,0.45);">{{ sd.description }}</div>
+      <div class="text-xs mt-2" style="color:var(--ink-2);">{{ sd.description }}</div>
     </div>
 
     <!-- Items + Frühstück-Extras, zusammengeführt und nach Kategorie gruppiert -->
@@ -40,16 +40,16 @@
 
       {% for group in display_groups %}
       <div class="px-5 pt-3 pb-2">
-        <div class="section-mono mb-2">{{ group.label|capfirst }}</div>
+        <div class="beschriftung mb-2">{{ group.label|capfirst }}</div>
         {% for row in group.rows %}
-        <div class="flex justify-between py-1" style="border-bottom:1px solid rgba(240,237,232,0.04); font-size:0.78rem;">
+        <div class="flex justify-between py-1" style="border-bottom:1px solid var(--linie); font-size:0.9375rem;">
           <span>{{ row.name }}</span>
-          <span class="font-mono" style="color:#e8a444;">{{ row.amount|smart_amount:row.unit }}</span>
+          <span class="ziffern" style="color:var(--ink);">{{ row.amount|smart_amount:row.unit }}</span>
         </div>
         {% endfor %}
       </div>
       {% empty %}
-      <div class="px-5 py-6 text-center" style="color:rgba(240,237,232,0.3); font-size:0.8rem;">
+      <div class="px-5 py-6 text-center" style="color:var(--ink-2); font-size:0.9375rem;">
         Keine Abendessen-Zutaten
       </div>
       {% endfor %}
@@ -57,7 +57,7 @@
     </div>
 
     <!-- Actions -->
-    <div class="px-5 py-3 flex gap-2 border-t" style="border-color:rgba(240,237,232,0.08);">
+    <div class="px-5 py-3 flex gap-2 border-t" style="border-color:var(--linie);">
       <a href="{% url 'shopping:detail' pk=sl.pk %}" class="btn btn-primary" style="flex:1; justify-content:center;">
         Öffnen
       </a>
@@ -69,8 +69,8 @@
 </div>
 
 {% else %}
-<div class="card p-12 text-center" style="color:rgba(240,237,232,0.35);">
-  <div class="font-display text-2xl mb-3">Noch keine Einkaufslisten</div>
+<div class="card p-12 text-center" style="color:var(--ink-2);">
+  <div class="titel text-2xl mb-3">Noch keine Einkaufslisten</div>
   <form method="post" action="{% url 'shopping:create_from_plan' %}" class="mt-4">
     {% csrf_token %}
     <button type="submit" class="btn btn-primary">Aus Wochenplan generieren</button>
