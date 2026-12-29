@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#243B46">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>{% block title %}rundBallenMobil{% endblock %}</title>
-  <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}?v=2">
-  <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}?v=2">
+  <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}?v=4">
+  <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}?v=4">
 
   {% include "base/_design.html" %}
   <style>
@@ -33,7 +33,7 @@
                    px-4 pt-[env(safe-area-inset-top)]">
       <div class="flex items-center justify-between h-14">
         <a href="{% url 'mobil:heute' %}" class="titel text-xl flex items-center gap-2.5">
-          <span style="color:var(--aktion);">{% include "base/_marke.html" with groesse=26 %}</span> rundBallenMobil
+          <span style="color:var(--aktion);">{% include "base/_marke.html" with groesse=30 %}</span> rundBallenMobil
         </a>
         {% block header_right %}
           {% if request.user.is_authenticated %}
