@@ -4,7 +4,8 @@ from django.urls import reverse
 EXEMPT_URLS = (
     "/accounts/login/",
     "/accounts/logout/",
-    "/accounts/passwort-ändern/",
+    "/accounts/passwort-aendern/",
+    "/accounts/kh/",
     "/admin/",
     "/mobil/passwort/",
     "/mobil/logout/",

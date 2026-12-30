@@ -17,11 +17,17 @@ environ.Env.read_env(BASE_DIR / ".env")
 
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
-ALLOWED_HOSTS = env("ALLOWED_HOSTS")
+# Rezept-App: liefert nginx selbst aus, nur /accounts/ kommt von hier
+KH_HOST = "kh.rundballen24.de"
+# Rollen mit Zugang, z. B. KH_ROLLEN=admin,leitung,kitchen in der .env. Leer = alle Benutzer.
+KH_ROLLEN = env.list("KH_ROLLEN", default=[])
+
+ALLOWED_HOSTS = [*env("ALLOWED_HOSTS"), KH_HOST]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://rundballen24.de",
     "https://www.rundballen24.de",
+    f"https://{KH_HOST}",
 ]
 
 # ---------------------------------------------------------------------------
@@ -136,7 +142,7 @@ CHANNEL_LAYERS = {
 # ---------------------------------------------------------------------------
 AUTH_USER_MODEL = "accounts.User"
 LOGIN_URL = "/accounts/login/"
-LOGIN_REDIRECT_URL = "/dashboard/"
+LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/"
 
 AUTH_PASSWORD_VALIDATORS = [
