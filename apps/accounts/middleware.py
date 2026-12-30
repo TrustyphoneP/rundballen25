@@ -6,6 +6,7 @@ EXEMPT_URLS = (
     "/accounts/logout/",
     "/accounts/passwort-aendern/",
     "/accounts/kh/",
+    "/kh/",
     "/admin/",
     "/mobil/passwort/",
     "/mobil/logout/",

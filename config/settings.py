@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     "apps.feedback.apps.FeedbackConfig",
     "apps.voting.apps.VotingConfig",
     "apps.rechnungen.apps.RechnungenConfig",
+    "apps.kh.apps.KhConfig",
 ]
 
 MIDDLEWARE = [
