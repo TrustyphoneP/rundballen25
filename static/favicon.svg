@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    g { color: #1E4C59; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+    rect { fill: currentColor; stroke: none; }
+    .klein { display: none; }
+    @media (prefers-color-scheme: dark) { g { color: #9CC7D3; } }
+    @media (max-width: 20px) { .gross { display: none; } .klein { display: inline; } }
+  </style>
+  <g class="gross" stroke-width="2.5">
+    <ellipse cx="11" cy="15.7" rx="8.2" ry="10.6"/>
+    <path d="M11 5.1H20.8c4.600 0 8.200 4.800 8.200 10.600s-3.600 10.600-8.200 10.600"/>
+    <path d="M12.500 21.200A4.300 6 0 1 1 14.700 18.900"/>
+    <path d="M11 15v1.400"/>
+    <path d="M1.600 26.300H30.400"/>
+  </g>
+  <g class="klein" stroke-width="2.8">
+    <ellipse cx="11" cy="15" rx="8" ry="10.8"/>
+    <path d="M11 4.200H21c4.500 0 8 4.800 8 10.800s-3.500 10.800-8 10.800"/>
+    <rect x="10" y="12" width="2" height="6"/>
+    <rect x="0" y="26" width="32" height="4" rx="1"/>
+  </g>
+</svg>
