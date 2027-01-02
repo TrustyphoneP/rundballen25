@@ -14,7 +14,7 @@ services:
              gunicorn config.wsgi:application --bind 0.0.0.0:8001 --workers 3 --timeout 120"
     volumes:
       - static_data:/app/staticfiles
-      - media_data:/app/media
+      - /var/www/rundballen25/media:/app/media
     ports:
       - "127.0.0.1:8001:8001"
     env_file:
